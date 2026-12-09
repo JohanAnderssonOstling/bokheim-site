@@ -108,14 +108,14 @@
       <section class="download" aria-labelledby="download-title">
         <h1 id="download-title">RustTrados</h1>
         <p class="summary">A translation editor for Windows.</p>
-        <a class="download-button" href="https://github.com/JohanAnderssonOstling/rusttrados-release/releases/latest" aria-describedby="download-platform download-instructions">
+        <a class="download-button" href="https://github.com/JohanAnderssonOstling/rusttrados-release/releases/download/v0.1.2/rusttrados-v0.1.2-windows-x86_64-setup.exe" aria-describedby="download-platform download-instructions">
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14"/>
           </svg>
           Download for Windows
         </a>
-        <p class="platform" id="download-platform">Windows · 64-bit · ZIP download</p>
-        <p class="instructions" id="download-instructions">Extract the ZIP and open <strong>rusttrados.exe</strong>.</p>
+        <p class="platform" id="download-platform">Windows · 64-bit · Installer (.exe)</p>
+        <p class="instructions" id="download-instructions">Run the downloaded installer, then open <strong>RustTrados</strong> from the Start menu.</p>
       </section>
     </main>
     <footer style="text-align: center; padding: 1rem;"><nav class="theme-control" aria-label="Color theme">
@@ -132,10 +132,10 @@
         return response.json();
       })
       .then(release => {
-        const archive = release.assets.find(asset => /^rusttrados-v.+-windows-x86_64\.zip$/.test(asset.name));
-        if (!archive) return;
-        document.querySelector('.download-button').href = archive.browser_download_url;
-        document.getElementById('download-platform').textContent = `${release.tag_name} · Windows · 64-bit · ZIP download`;
+        const installer = release.assets.find(asset => /^rusttrados-v.+-windows-x86_64-setup\.exe$/.test(asset.name));
+        if (!installer) return;
+        document.querySelector('.download-button').href = installer.browser_download_url;
+        document.getElementById('download-platform').textContent = `${release.tag_name} · Windows · 64-bit · Installer (.exe)`;
       })
       .catch(() => {});
   </script>
