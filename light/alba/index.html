@@ -101,45 +101,56 @@
     flex: 1 1 0;
     align-items: center;
     justify-content: center;
-    padding: clamp(1.5rem, 5vh, 5rem) 1.5rem;
+    padding: clamp(4.5rem, 8vh, 6rem) 1.5rem;
     text-align: center;
   }
 
-  .hero > .theme-control {
+  .hero-toolbar {
     position: absolute;
     top: 0.75rem;
     right: 0.75rem;
-    margin: 0;
+    left: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
   }
+
+  .brand {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--ink);
+    font-family: "NV Garamond", Georgia, serif;
+    font-size: 1.15rem;
+    line-height: 1;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+
+  .brand .mark {
+    display: block;
+    width: 1.8rem;
+    height: auto;
+  }
+
+  .hero-toolbar .theme-control { margin: 0; }
 
   .hero-inner {
     width: min(100%, 44rem);
   }
 
-  /* Sized by whichever of the two dimensions is scarcer. Width alone would keep
-     the hero tall on a wide, short window and push the feature row past the
-     fold. Same reasoning for the title and summary below. */
-  .mark {
-    display: block;
-    width: clamp(3rem, min(9vw, 11vh), 5.5rem);
-    height: auto;
-    margin: 0 auto clamp(0.5rem, 1.5vh, 1.25rem);
-  }
-
   h1 {
-    margin: 0;
+    max-width: 40rem;
+    margin: 0 auto;
     color: var(--ink);
-    font-size: clamp(2.5rem, min(7vw, 9vh), 4.75rem);
+    font-size: clamp(1.65rem, min(3.2vw, 5vh), 2.5rem);
     font-style: normal;
     font-weight: 400;
-    letter-spacing: -0.035em;
-    line-height: 1;
-  }
-
-  .summary {
-    max-width: 35rem;
-    margin: clamp(0.6rem, 1.8vh, 1.25rem) auto 0;
-    font-size: clamp(1rem, min(2vw, 2.6vh), 1.25rem);
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    text-wrap: balance;
   }
 
   .download-actions {
@@ -670,14 +681,18 @@
 <main class="page">
   <div class="viewport">
   <header class="hero">
-    <nav class="theme-control" aria-label="Color theme">
-      <a href="/light/alba/#listen" aria-current="page">Light</a>
-      <a href="/dark/alba/#listen">Dark</a>
-    </nav>
+    <div class="hero-toolbar">
+      <a class="brand" href="/light/">
+        <picture class="theme-image"><img class="mark" src="/icon/bokheim.svg" width="512" height="512" alt=""></picture>
+        <span>Bokheim</span>
+      </a>
+      <nav class="theme-control" aria-label="Color theme">
+        <a href="/light/alba/#listen" aria-current="page">Light</a>
+        <a href="/dark/alba/#listen">Dark</a>
+      </nav>
+    </div>
     <div class="hero-inner">
-      <picture class="theme-image"><img class="mark" src="/icon/bokheim.svg" width="512" height="512" alt=""></picture>
-      <h1>Bokheim</h1>
-      <p class="summary">One library for your books on Kobo, Android, Windows, macOS and Linux.</p>
+      <h1>One library for your books on Kobo, Android, Windows, macOS and Linux.</h1>
 
       <div class="download-actions">
         <div class="download-split">
