@@ -537,7 +537,13 @@
     line-height: 1.7;
   }
 
-  .annotation-points li + li { margin-top: 0.5rem; }
+  .catalog-points {
+    margin-bottom: 0;
+    padding-left: 1.15rem;
+  }
+
+  .annotation-points li + li,
+  .catalog-points li + li { margin-top: 0.5rem; }
 
   .annotation-points ul {
     margin: 0.5rem 0 0;
@@ -810,7 +816,11 @@
       </figure>
 
       <h2>Find your next read</h2>
-      <p class="shots-copy">Add high quality public domain books from the 5000+ book curated catalog. Explore OPDS catalogs and download from the web with the embedded browser.</p>
+      <ul class="shots-copy catalog-points">
+        <li><strong>Built-in catalog:</strong> Choose from more than 5,000 curated public domain books.</li>
+        <li><strong>OPDS catalogs:</strong> Browse and download books from Kavita, calibre, Komga, Booklore and other OPDS catalogs.</li>
+        <li><strong>Web browser:</strong> Find and download books with Bokheim’s built-in browser.</li>
+      </ul>
 
       <figure id="catalog-library" class="shot">
         <div class="catalog-sequence" role="img" aria-label="Browsing the catalog, pressing Add to library for Pride and Prejudice, pressing Read on the downloaded book, and reading with the sidebar hidden, with brief crossfades between scenes.">
