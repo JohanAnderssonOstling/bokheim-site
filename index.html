@@ -464,24 +464,6 @@
 
   .sync-row .phone .device-screen img { aspect-ratio: 831 / 1516; }
 
-  .audiobook-stage { margin-top: 3rem; }
-
-  .audiobook-sync-row { --frame-height: calc((100cqw - 0.16rem) / 2.54551); }
-
-  .audiobook-sync-row picture { display: block; }
-
-  .audiobook-sync-row .laptop .device-screen img {
-    aspect-ratio: 832 / 436;
-    max-width: 832px;
-    max-height: 436px;
-  }
-
-  .audiobook-sync-row .phone .device-screen img {
-    aspect-ratio: 520 / 816;
-    max-width: 520px;
-    max-height: 816px;
-  }
-
   .page-stack { position: relative; }
 
   .page-stack .page-b {
@@ -705,10 +687,6 @@
     .sync-row {
       --frame-height: calc((100cqw - 1.1rem - 2px) / 1.69155 + 2.1rem + 2px);
     }
-
-    .audiobook-sync-row {
-      --frame-height: calc((100cqw - 1.1rem - 2px) / 1.90826 + 2.1rem + 2px);
-    }
   }
 </style>
 </head>
@@ -804,26 +782,6 @@
         </figure>
       </div>
     </div>
-    <div id="audiobook-sync" class="device-stage audiobook-stage">
-      <div class="device-row sync-row audiobook-sync-row">
-        <figure class="device laptop">
-          <div class="device-screen">
-
-              <picture class="theme-image"><source data-theme-source="dark" media="(prefers-color-scheme: dark)" srcset="/screenshots/dark/responsive/sync-audiobook-computer-c7bcf107-240.webp 240w, /screenshots/dark/responsive/sync-audiobook-computer-c7bcf107-480.webp 480w, /screenshots/dark/responsive/sync-audiobook-computer-c7bcf107-640.webp 640w, /screenshots/dark/responsive/sync-audiobook-computer-c7bcf107-832.webp 832w" sizes="(max-width: 672px) calc(100vw - 100px), (max-width: 1168px) calc(75vw - 130px), 746px"><img src="/screenshots/sync-audiobook-computer.gif" width="832" height="436" loading="lazy" decoding="async" alt="History of Julius Caesar on a computer, seeking from five to twenty-one minutes into the chapter." srcset="/screenshots/responsive/sync-audiobook-computer-fdb1ecf3-240.webp 240w, /screenshots/responsive/sync-audiobook-computer-fdb1ecf3-480.webp 480w, /screenshots/responsive/sync-audiobook-computer-fdb1ecf3-640.webp 640w, /screenshots/responsive/sync-audiobook-computer-fdb1ecf3-832.webp 832w" sizes="(max-width: 672px) calc(100vw - 100px), (max-width: 1168px) calc(75vw - 130px), 746px"></picture>
-
-          </div>
-          <div class="device-base"></div>
-        </figure>
-
-        <figure class="device phone">
-          <div class="device-screen">
-
-              <picture class="theme-image"><source data-theme-source="dark" media="(prefers-color-scheme: dark)" srcset="/screenshots/dark/responsive/sync-audiobook-phone-10631450-240.webp 240w, /screenshots/dark/responsive/sync-audiobook-phone-10631450-480.webp 480w, /screenshots/dark/responsive/sync-audiobook-phone-10631450-520.webp 520w" sizes="(max-width: 672px) calc(33.4vw - 20px), (max-width: 1168px) calc(25vw - 30px), 262px"><img src="/screenshots/sync-audiobook-phone.gif" width="520" height="816" loading="lazy" decoding="async" alt="The same audiobook on a phone, following the computer's seek from five to twenty-one minutes a moment later." srcset="/screenshots/responsive/sync-audiobook-phone-18b87127-240.webp 240w, /screenshots/responsive/sync-audiobook-phone-18b87127-480.webp 480w, /screenshots/responsive/sync-audiobook-phone-18b87127-520.webp 520w" sizes="(max-width: 672px) calc(33.4vw - 20px), (max-width: 1168px) calc(25vw - 30px), 262px"></picture>
-
-          </div>
-        </figure>
-      </div>
-    </div>
   </section>
 
   <section class="devices" aria-labelledby="devices-heading">
@@ -866,7 +824,6 @@
 
       <section id="annotations" class="annotation-section" aria-labelledby="annotations-heading">
         <h2 id="annotations-heading">Highlight and annotate your books</h2>
-        <p class="shots-copy">Highlight passages and add notes as you read.</p>
         <div class="shot annotation-showcase">
           <ul class="annotation-points">
             <li><strong>Recurring notes:</strong> Show the same note wherever selections appear in the same chapter, book or across your library.</li>
