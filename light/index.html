@@ -300,14 +300,6 @@
 
   .file-format { font-variant-caps: all-small-caps; }
 
-  /* Abstract device frames. They are drawn entirely in CSS so the same
-     screenshot can be shown as a laptop, a phone and an e-reader without
-     shipping three crops of it. */
-  .devices {
-    padding: 4rem 1.5rem;
-    border-top: 1px solid var(--sage);
-  }
-
   /* The device rows sit in the same measure as the screenshots below them, and
      each is the measuring stick for its own frames. */
   .device-stage {
@@ -436,37 +428,13 @@
     border-radius: 0.75rem;
   }
 
-  /* Sized from its screen rather than a fixed width, so it ends up exactly as
-     tall as the laptop. */
-  .ereader { width: auto; }
-
-  .ereader .device-screen {
-    padding: 0.5rem 0.5rem 1.6rem;
-    border-radius: 0.5rem;
-    background: var(--device-case);
-  }
-
-  /* Matches the capture exactly, so the portrait shot fills the frame instead
-     of losing its right-hand column of covers to a crop. */
-  .ereader .device-screen img {
-    aspect-ratio: 1160 / 1368;
-    height: calc(var(--frame-height) - 2.1rem - 2px);
-    /* E-ink reads flatter and cooler than a backlit panel. */
-    filter: grayscale(1) contrast(0.92);
-  }
-
-  /* Sync demo: the same two frames as the row above, each holding two pages
-     stacked on top of each other. Fading the top page in turns the page; doing
-     it on the laptop first and the phone a beat later is the whole point. */
+  /* The sync animation shows a page change on the computer, then the phone. */
   .sync {
     padding: 4rem 1.5rem;
     border-top: 1px solid var(--sage);
   }
 
-  /* Two devices rather than three, and both windows differ from the ones in the
-     row above, so the row solves to its own height. Each frame takes the exact
-     ratio of its capture: at 16/10 the laptop would crop the reader's third
-     column against the right edge. */
+  /* Match the frames to the sync captures to keep the reader content visible. */
   .sync-row { --frame-height: calc((100cqw - 0.16rem) / 2.24); }
 
   .sync-row .laptop .device-screen img { aspect-ratio: 2561 / 1514; }
@@ -507,7 +475,6 @@
   /* Every screenshot on the page is introduced the same way: one heading style,
      one measure, one paragraph beneath it. */
   .shots h2,
-  .devices h2,
   .sync h2 {
     margin: 0;
     color: var(--ink);
@@ -710,7 +677,7 @@
     <div class="hero-inner">
       <picture class="theme-image"><img class="mark" src="/icon/bokheim.svg" width="512" height="512" alt=""></picture>
       <h1>Bokheim</h1>
-      <p class="summary">One library for all your books on all your devices.</p>
+      <p class="summary">One library for your books on Kobo, Android, Windows, macOS and Linux.</p>
 
       <div class="download-actions">
         <div class="download-split">
@@ -787,35 +754,6 @@
               <picture class="theme-image"><img class="page-a" src="/screenshots/sync-phone-a.webp" width="520" height="949" loading="lazy" decoding="async" alt="The same book open on a phone." srcset="/screenshots/responsive/sync-phone-a-d964fb1b-240.webp 240w, /screenshots/responsive/sync-phone-a-d964fb1b-480.webp 480w, /screenshots/sync-phone-a.webp 520w" sizes="(max-width: 672px) calc(32.4vw - 21px), (max-width: 1168px) calc(24.5vw - 29px), 260px"></picture>
               <picture class="theme-image"><img class="page-b" src="/screenshots/sync-phone-b.webp" width="520" height="949" loading="lazy" decoding="async" alt="The same book on the phone, following the computer to the next page." srcset="/screenshots/responsive/sync-phone-b-f7b01f7d-240.webp 240w, /screenshots/responsive/sync-phone-b-f7b01f7d-480.webp 480w, /screenshots/sync-phone-b.webp 520w" sizes="(max-width: 672px) calc(32.4vw - 21px), (max-width: 1168px) calc(24.5vw - 29px), 260px"></picture>
             </div>
-          </div>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="devices" aria-labelledby="devices-heading">
-    <div class="shots-inner">
-      <h2 id="devices-heading">Read on Windows, macOS, Linux, Android and Kobo</h2>
-    </div>
-
-    <div class="device-stage">
-      <div class="device-row">
-        <figure class="device laptop">
-          <div class="device-screen">
-            <picture class="theme-image"><img src="/screenshots/books-desktop.webp" width="1920" height="1200" loading="lazy" decoding="async" alt="The Classics library's Books view on desktop, with book covers and the full navigation sidebar visible." srcset="/screenshots/responsive/books-desktop-3d43b113-240.webp 240w, /screenshots/responsive/books-desktop-3d43b113-480.webp 480w, /screenshots/responsive/books-desktop-3d43b113-640.webp 640w, /screenshots/responsive/books-desktop-3d43b113-960.webp 960w, /screenshots/responsive/books-desktop-3d43b113-1280.webp 1280w, /screenshots/books-desktop.webp 1920w" sizes="(max-width: 672px) calc(100vw - 100px), (max-width: 1168px) calc(53.2vw - 111px), 511px"></picture>
-          </div>
-          <div class="device-base"></div>
-        </figure>
-
-        <figure class="device ereader">
-          <div class="device-screen">
-            <picture class="theme-image"><img src="/screenshots/books-ereader.webp" width="1160" height="1368" loading="lazy" decoding="async" alt="The Classics library's Books view in an e-reader frame, with the current navigation sidebar and book cover grid." srcset="/screenshots/responsive/books-ereader-73bac296-240.webp 240w, /screenshots/responsive/books-ereader-73bac296-480.webp 480w, /screenshots/responsive/books-ereader-73bac296-640.webp 640w, /screenshots/responsive/books-ereader-73bac296-960.webp 960w, /screenshots/books-ereader.webp 1160w" sizes="(max-width: 672px) calc(53vw - 53px), (max-width: 1168px) calc(28.2vw - 58px), 271px"></picture>
-          </div>
-        </figure>
-
-        <figure class="device phone">
-          <div class="device-screen">
-            <picture class="theme-image"><img src="/screenshots/phone.webp" width="1080" height="1920" loading="lazy" decoding="async" alt="The Classics library on an Android phone, showing its books as a grid of covers." srcset="/screenshots/responsive/phone-81d67533-240.webp 240w, /screenshots/responsive/phone-81d67533-480.webp 480w, /screenshots/responsive/phone-81d67533-640.webp 640w, /screenshots/responsive/phone-81d67533-960.webp 960w, /screenshots/phone.webp 1080w" sizes="(max-width: 672px) calc(35.2vw - 23px), (max-width: 1168px) calc(18.7vw - 28px), 192px"></picture>
           </div>
         </figure>
       </div>
