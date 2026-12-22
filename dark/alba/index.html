@@ -64,6 +64,7 @@
   a { color: var(--ink); }
 
   .page {
+    --screenshot-shadow: 0 0.25rem 0.75rem var(--device-shadow), 0 1rem 2.5rem var(--device-shadow);
     display: flex;
     flex-direction: column;
     width: min(100% - 2rem, 75rem);
@@ -162,7 +163,7 @@
     padding: 1cqw;
     border: 1px solid var(--sage);
     background: var(--device-case);
-    box-shadow: 0 0.5rem 1.4rem var(--device-shadow);
+    box-shadow: var(--screenshot-shadow);
   }
 
   .hero-device img {
@@ -416,7 +417,7 @@
     overflow: hidden;
     border: 1px solid var(--sage);
     background: var(--greige);
-    box-shadow: 0 0.5rem 1.4rem var(--device-shadow);
+    box-shadow: var(--screenshot-shadow);
   }
 
   /* Height comes from the row; width follows from the aspect ratio. */
@@ -594,6 +595,13 @@
     border-radius: 0.35rem;
   }
 
+  .shot picture,
+  .shot video,
+  .catalog-sequence {
+    border-radius: 0.35rem;
+    box-shadow: var(--screenshot-shadow);
+  }
+
   .annotation-showcase {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -670,6 +678,7 @@
 
   .catalog-sequence picture {
     grid-area: 1 / 1;
+    box-shadow: none;
     animation-duration: 9.96s;
     animation-timing-function: linear;
     animation-iteration-count: infinite;
