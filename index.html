@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <script src="/theme.min.js?v=2" defer></script>
-<script src="/downloads.min.js" defer></script>
+<script src="/downloads.min.js?v=2" defer></script>
 <link rel="stylesheet" href="/theme.css?v=2">
 <title>EPUB, PDF &amp; Audiobook Reader for Kobo &amp; More</title>
 <meta name="description" content="Bokheim is an offline-first library for ebooks, PDFs and audiobooks that keeps your collection and your progress synchronised across desktop and mobile devices.">
@@ -266,8 +266,6 @@
   }
 
   #primary-download {
-    width: 3rem;
-    padding: 0.7rem;
     border-right: 0;
     border-radius: 0.35rem 0 0 0.35rem;
     background: var(--ink);
@@ -277,17 +275,6 @@
   #primary-download svg {
     width: 1.1rem;
     height: 1.1rem;
-  }
-
-  /* Keep the detected platform in the accessible name of the icon button. */
-  #download-label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
   }
 
   /* Lets the caret stretch to match the primary button's height. */
@@ -761,20 +748,7 @@
 
     .download-split, .webapp-link { width: 100%; }
 
-    #primary-download {
-      flex: 1;
-      width: auto;
-      padding: 0.7rem 1rem;
-    }
-
-    #download-label {
-      position: static;
-      width: auto;
-      height: auto;
-      margin: 0;
-      overflow: visible;
-      clip-path: none;
-    }
+    #primary-download { flex: 1; }
 
     /* Stacked, the three features need more room than a phone screen has left
        over, so the first screen stops being a fixed box here. */
@@ -843,11 +817,11 @@
 
         <div class="download-actions">
           <div class="download-split">
-            <a id="primary-download" title="Download Bokheim" href="https://github.com/JohanAnderssonOstling/bokheim-release/releases/latest">
+            <a id="primary-download" aria-label="Download Bokheim" title="Download Bokheim" href="https://github.com/JohanAnderssonOstling/bokheim-release/releases/latest">
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14"/>
               </svg>
-              <span id="download-label">Download Bokheim</span>
+              <span id="download-label">Download</span>
             </a>
 
             <details class="download-menu">

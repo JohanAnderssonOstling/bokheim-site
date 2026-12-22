@@ -16,8 +16,12 @@
 
   const download = document.querySelector(`.download-split [data-os="${os}"]`);
   if (download) {
-    document.querySelector("#primary-download").href = download.href;
-    document.querySelector("#download-label").textContent = `Download for ${os === "windows" ? "Windows" : download.textContent}`;
+    const primary = document.querySelector("#primary-download");
+    const platformName = os === "windows" ? "Windows" : download.textContent;
+    primary.href = download.href;
+    primary.title = `Download for ${platformName}`;
+    primary.setAttribute("aria-label", primary.title);
+    document.querySelector("#download-label").textContent = platformName;
   }
 
   // Without JavaScript, the native menu still offers both Kobo installers.
