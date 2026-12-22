@@ -411,7 +411,8 @@
     stroke-linejoin: round;
   }
 
-  .feature h2 {
+  .feature h2,
+  .feature h3 {
     margin: 0;
     color: var(--ink);
     font-size: 1.25rem;
@@ -609,9 +610,15 @@
     gap: clamp(1.5rem, 4vw, 3rem);
   }
 
-  .showcase-row + .showcase-row { margin-top: 5rem; }
+  .shots > section + section { margin-top: 5rem; }
 
-  .showcase-row:nth-child(even) {
+  .typography-cards {
+    width: 100%;
+    margin: 1.75rem 0 0;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .showcase-row:nth-child(even of .showcase-row) {
     grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
     grid-template-areas: "media copy";
   }
@@ -681,8 +688,10 @@
   .annotation-points li + li { margin-top: 0.3rem; }
 
   @media (max-width: 56rem) {
+    .typography-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
     .showcase-row,
-    .showcase-row:nth-child(even) {
+    .showcase-row:nth-child(even of .showcase-row) {
       grid-template-columns: minmax(0, 1fr);
       grid-template-areas: "copy" "media";
     }
@@ -809,6 +818,8 @@
       width: calc(100% - 2rem);
       grid-template-columns: 1fr;
     }
+
+    .typography-cards { width: 100%; }
 
     .shots { width: calc(100% - 2rem); }
 
@@ -969,6 +980,41 @@
         </div>
       </div>
     </section>
+
+    <section class="typography-section" aria-labelledby="typography-heading">
+      <h2 id="typography-heading">Adjust the text to your taste</h2>
+      <div class="features typography-cards">
+        <article class="feature">
+          <div class="feature-heading">
+            <svg aria-hidden="true" class="feature-icon" viewBox="0 0 32 32"><path d="M3 25 11 6l8 19M6 18h10M28 16v9"></path><circle cx="23.5" cy="20.5" r="4.5"></circle></svg>
+            <h3>Fonts</h3>
+          </div>
+          <p>Choose your font, text size and weight.</p>
+        </article>
+        <article class="feature">
+          <div class="feature-heading">
+            <svg aria-hidden="true" class="feature-icon" viewBox="0 0 32 32"><path d="M14 7h15M14 16h12M14 25h15M6 6v20M3 9l3-3 3 3M3 23l3 3 3-3"></path></svg>
+            <h3>Spacing</h3>
+          </div>
+          <p>Adjust the space between words, lines and paragraphs.</p>
+        </article>
+        <article class="feature">
+          <div class="feature-heading">
+            <svg aria-hidden="true" class="feature-icon" viewBox="0 0 32 32"><rect height="26" rx="1" width="20" x="6" y="3"></rect><path d="M11 9h10M11 14h10M11 19h10M11 24h7"></path></svg>
+            <h3>Page layout</h3>
+          </div>
+          <p>Set line length and page margins.</p>
+        </article>
+        <article class="feature">
+          <div class="feature-heading">
+            <svg aria-hidden="true" class="feature-icon" viewBox="0 0 32 32"><path d="M14 7h14M4 13h24M4 19h24M4 25h17M4 4l4 3-4 3M8 7h2"></path></svg>
+            <h3>Paragraphs</h3>
+          </div>
+          <p>Choose text alignment, hyphenation and paragraph indentation.</p>
+        </article>
+      </div>
+    </section>
+
 
     <section class="showcase-row" aria-labelledby="folders-heading">
       <div class="showcase-copy">
