@@ -24,12 +24,4 @@
     document.querySelector("#download-label").textContent = platformName;
   }
 
-  // The guide starts the selected download after it opens.
-  const installer = document.querySelector(`#kobo-install [data-os="${os}"]`);
-  if (installer && !(os === "linux" && /arm|aarch/i.test(`${navigator.platform} ${userAgent}`))) {
-    document.querySelector("#kobo-install").hidden = true;
-    const kobo = document.querySelector("#kobo-download");
-    kobo.href = installer.href;
-    kobo.hidden = false;
-  }
 })();
