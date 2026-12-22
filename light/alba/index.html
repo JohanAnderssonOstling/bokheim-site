@@ -823,11 +823,24 @@
 
     .shots { width: calc(100% - 2rem); }
 
-    .sync-row { grid-template-columns: minmax(0, 1fr); }
+    .sync-row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+      isolation: isolate;
+    }
+
+    .sync-row .laptop {
+      grid-area: 1 / 1;
+      width: 92%;
+      align-self: start;
+    }
 
     .sync-row .phone {
-      width: 34%;
-      justify-self: center;
+      grid-area: 1 / 1;
+      width: 32%;
+      margin-top: 2rem;
+      justify-self: end;
+      z-index: 1;
     }
   }
 </style>
@@ -962,8 +975,8 @@
           <figure class="device laptop">
             <div class="device-screen">
               <div class="page-stack">
-                <picture class="theme-image"><img class="page-a" src="/screenshots/sync-computer-a.webp" width="1536" height="908" loading="lazy" decoding="async" alt="A book open on a computer." srcset="/screenshots/responsive/sync-computer-a-ebc9c5e6-240.webp 240w, /screenshots/responsive/sync-computer-a-ebc9c5e6-480.webp 480w, /screenshots/responsive/sync-computer-a-ebc9c5e6-640.webp 640w, /screenshots/responsive/sync-computer-a-ebc9c5e6-960.webp 960w, /screenshots/responsive/sync-computer-a-ebc9c5e6-1280.webp 1280w, /screenshots/sync-computer-a.webp 1536w" sizes="(max-width: 672px) calc(100vw - 68px), (max-width: 896px) calc(75vw - 98px), (max-width: 1168px) calc(48vw - 78px), 482px"></picture>
-                <picture class="theme-image"><img class="page-b" src="/screenshots/sync-computer-b.webp" width="1536" height="908" loading="lazy" decoding="async" alt="The same book on the computer, a page later." srcset="/screenshots/responsive/sync-computer-b-86dc1dd5-240.webp 240w, /screenshots/responsive/sync-computer-b-86dc1dd5-480.webp 480w, /screenshots/responsive/sync-computer-b-86dc1dd5-640.webp 640w, /screenshots/responsive/sync-computer-b-86dc1dd5-960.webp 960w, /screenshots/responsive/sync-computer-b-86dc1dd5-1280.webp 1280w, /screenshots/sync-computer-b.webp 1536w" sizes="(max-width: 672px) calc(100vw - 68px), (max-width: 896px) calc(75vw - 98px), (max-width: 1168px) calc(48vw - 78px), 482px"></picture>
+                <picture class="theme-image"><img class="page-a" src="/screenshots/sync-computer-a.webp" width="1536" height="908" loading="lazy" decoding="async" alt="A book open on a computer." srcset="/screenshots/responsive/sync-computer-a-ebc9c5e6-240.webp 240w, /screenshots/responsive/sync-computer-a-ebc9c5e6-480.webp 480w, /screenshots/responsive/sync-computer-a-ebc9c5e6-640.webp 640w, /screenshots/responsive/sync-computer-a-ebc9c5e6-960.webp 960w, /screenshots/responsive/sync-computer-a-ebc9c5e6-1280.webp 1280w, /screenshots/sync-computer-a.webp 1536w" sizes="(max-width: 672px) calc(92vw - 65px), (max-width: 896px) calc(75vw - 98px), (max-width: 1168px) calc(48vw - 78px), 482px"></picture>
+                <picture class="theme-image"><img class="page-b" src="/screenshots/sync-computer-b.webp" width="1536" height="908" loading="lazy" decoding="async" alt="The same book on the computer, a page later." srcset="/screenshots/responsive/sync-computer-b-86dc1dd5-240.webp 240w, /screenshots/responsive/sync-computer-b-86dc1dd5-480.webp 480w, /screenshots/responsive/sync-computer-b-86dc1dd5-640.webp 640w, /screenshots/responsive/sync-computer-b-86dc1dd5-960.webp 960w, /screenshots/responsive/sync-computer-b-86dc1dd5-1280.webp 1280w, /screenshots/sync-computer-b.webp 1536w" sizes="(max-width: 672px) calc(92vw - 65px), (max-width: 896px) calc(75vw - 98px), (max-width: 1168px) calc(48vw - 78px), 482px"></picture>
               </div>
             </div>
             <div class="device-base"></div>
@@ -972,8 +985,8 @@
           <figure class="device phone">
             <div class="device-screen">
               <div class="page-stack">
-                <picture class="theme-image"><img class="page-a" src="/screenshots/sync-phone-a.webp" width="520" height="949" loading="lazy" decoding="async" alt="The same book open on a phone." srcset="/screenshots/responsive/sync-phone-a-d964fb1b-240.webp 240w, /screenshots/responsive/sync-phone-a-d964fb1b-480.webp 480w, /screenshots/sync-phone-a.webp 520w" sizes="(max-width: 672px) calc(34vw - 31px), (max-width: 896px) calc(25vw - 37px), (max-width: 1168px) calc(16vw - 30px), 155px"></picture>
-                <picture class="theme-image"><img class="page-b" src="/screenshots/sync-phone-b.webp" width="520" height="949" loading="lazy" decoding="async" alt="The same book on the phone, following the computer to the next page." srcset="/screenshots/responsive/sync-phone-b-f7b01f7d-240.webp 240w, /screenshots/responsive/sync-phone-b-f7b01f7d-480.webp 480w, /screenshots/sync-phone-b.webp 520w" sizes="(max-width: 672px) calc(34vw - 31px), (max-width: 896px) calc(25vw - 37px), (max-width: 1168px) calc(16vw - 30px), 155px"></picture>
+                <picture class="theme-image"><img class="page-a" src="/screenshots/sync-phone-a.webp" width="520" height="949" loading="lazy" decoding="async" alt="The same book open on a phone." srcset="/screenshots/responsive/sync-phone-a-d964fb1b-240.webp 240w, /screenshots/responsive/sync-phone-a-d964fb1b-480.webp 480w, /screenshots/sync-phone-a.webp 520w" sizes="(max-width: 672px) calc(32vw - 29px), (max-width: 896px) calc(25vw - 37px), (max-width: 1168px) calc(16vw - 30px), 155px"></picture>
+                <picture class="theme-image"><img class="page-b" src="/screenshots/sync-phone-b.webp" width="520" height="949" loading="lazy" decoding="async" alt="The same book on the phone, following the computer to the next page." srcset="/screenshots/responsive/sync-phone-b-f7b01f7d-240.webp 240w, /screenshots/responsive/sync-phone-b-f7b01f7d-480.webp 480w, /screenshots/sync-phone-b.webp 520w" sizes="(max-width: 672px) calc(32vw - 29px), (max-width: 896px) calc(25vw - 37px), (max-width: 1168px) calc(16vw - 30px), 155px"></picture>
               </div>
             </div>
           </figure>
