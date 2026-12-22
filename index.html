@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <script src="/theme.min.js?v=2" defer></script>
-<script src="/downloads.min.js?v=3" defer></script>
+<script src="/downloads.min.js?v=4" defer></script>
 <link rel="stylesheet" href="/theme.css?v=2">
 <title>EPUB, PDF &amp; Audiobook Reader for Kobo &amp; More</title>
 <meta name="description" content="Bokheim is an offline-first library for ebooks, PDFs and audiobooks that keeps your collection and your progress synchronised across desktop and mobile devices.">
@@ -342,6 +342,17 @@
   }
 
   .download-menu-list a:hover { background: var(--greige); }
+
+  .kobo-menu { position: relative; }
+  .kobo-menu summary {
+    flex: 1;
+    padding-inline: 1rem;
+    border: 1px solid var(--ink);
+    border-radius: 0.35rem;
+    background: var(--cream);
+    color: var(--ink);
+  }
+  .kobo-menu summary:hover { background: var(--greige); }
 
   /* Cards keep their natural height; the hero fills the space above them. */
   .features {
@@ -844,7 +855,14 @@
             </details>
           </div>
 
-          <a id="kobo-download" class="webapp-link" href="/kobo/">Kobo installer</a>
+          <a id="kobo-download" class="webapp-link" hidden>Kobo installer</a>
+          <details id="kobo-install" class="download-menu kobo-menu">
+            <summary>Kobo installer</summary>
+            <ul class="download-menu-list">
+              <li><a data-os="linux" href="/kobo/?download=linux">Linux</a></li>
+              <li><a data-os="windows" href="/kobo/?download=windows">Windows</a></li>
+            </ul>
+          </details>
 
           <a class="webapp-link" href="https://app.bokheim.se">Open in browser</a>
         </div>

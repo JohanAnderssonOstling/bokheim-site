@@ -45,8 +45,8 @@ def themed_page(source: str, theme: str, voice: str = "george") -> str:
 
     # Ordinary links retain the theme while navigating between site pages.
     def page_link(match: re.Match) -> str:
-        path = match[1]
-        return f'href="/{theme}{path}"' if path in PAGE_URLS else match[0]
+        path = match[1].split("?", 1)[0].split("#", 1)[0]
+        return f'href="/{theme}{match[1]}"' if path in PAGE_URLS else match[0]
 
     page = re.sub(r'href="(/[^"]*)"', page_link, page)
     if theme == "dark":

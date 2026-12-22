@@ -13,7 +13,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--esbuild", default="esbuild", help="Path to the esbuild executable")
     args = parser.parse_args()
-    for name in ("downloads", "theme"):
+    for name in ("downloads", "theme", "kobo-download"):
         result = subprocess.run(
             [
                 args.esbuild, str(ROOT / f"{name}.js"), "--minify",
