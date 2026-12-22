@@ -40,6 +40,8 @@
     .download { padding: 0.55rem 1rem; border-radius: 0.3rem; background: var(--ink); color: var(--cream); text-decoration: none; }
     figure { min-width: 0; margin: 0; }
     figure img { display: block; width: 100%; height: auto; border-radius: 0.3rem; box-shadow: 0 0.3rem 1.25rem var(--device-shadow); }
+    .installer-states { display: grid; gap: 1.5rem; }
+    figcaption { margin-top: 0.5rem; font-size: 0.95rem; }
     .library-image { width: min(100%, 20rem); justify-self: center; }
     code { display: block; margin-top: 0.6rem; padding: 0.7rem; background: var(--feature-surface); font-size: 0.85em; overflow-wrap: anywhere; }
     :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
@@ -77,7 +79,10 @@
             <a class="download" href="https://github.com/JohanAnderssonOstling/bokheim-release/releases/latest/download/Bokheim-Kobo-Installer-Linux-x86_64.AppImage">Linux installer</a>
           </div>
         </div>
-        <figure><img src="/kobo/installer.webp" width="520" height="144" alt="Bokheim installer with a detected Kobo eReader and the Install Bokheim button."></figure>
+        <div class="installer-states">
+          <figure><img src="/kobo/installer-not-connected.webp" width="520" height="144" alt="Bokheim installer showing Connect your Kobo via USB with the installation button disabled."><figcaption>Before you connect the Kobo</figcaption></figure>
+          <figure><img src="/kobo/installer.webp" width="520" height="144" alt="Bokheim installer with a detected Kobo eReader and the Install Bokheim button."><figcaption>Kobo connected — select Install Bokheim</figcaption></figure>
+        </div>
       </div>
     </section>
 
