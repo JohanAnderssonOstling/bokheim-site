@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <script src="/theme.min.js?v=2" defer></script>
-<script src="/downloads.min.js?v=2" defer></script>
+<script src="/downloads.min.js?v=3" defer></script>
 <link rel="stylesheet" href="/theme.css?v=2">
 <title>EPUB, PDF &amp; Audiobook Reader for Kobo &amp; More</title>
 <meta name="description" content="Bokheim is an offline-first library for ebooks, PDFs and audiobooks that keeps your collection and your progress synchronised across desktop and mobile devices.">
@@ -343,17 +343,6 @@
   }
 
   .download-menu-list a:hover { background: var(--greige); }
-
-  .kobo-menu { position: relative; }
-  .kobo-menu summary {
-    flex: 1;
-    padding-inline: 1rem;
-    border: 1px solid var(--ink);
-    border-radius: 0.35rem;
-    background: var(--cream);
-    color: var(--ink);
-  }
-  .kobo-menu summary:hover { background: var(--greige); }
 
   /* Cards keep their natural height; the hero fills the space above them. */
   .features {
@@ -856,14 +845,7 @@
             </details>
           </div>
 
-          <a id="kobo-download" class="webapp-link" hidden>Kobo installer</a>
-          <details id="kobo-install" class="download-menu kobo-menu">
-            <summary>Kobo installer</summary>
-            <ul class="download-menu-list">
-              <li><a data-os="linux" href="https://github.com/JohanAnderssonOstling/bokheim-release/releases/latest/download/Bokheim-Kobo-Installer-Linux-x86_64.AppImage">Linux</a></li>
-              <li><a data-os="windows" href="https://github.com/JohanAnderssonOstling/bokheim-release/releases/latest/download/Bokheim-Kobo-Installer-Windows-x86_64.exe">Windows</a></li>
-            </ul>
-          </details>
+          <a id="kobo-download" class="webapp-link" href="/dark/kobo/">Kobo installer</a>
 
           <a class="webapp-link" href="https://app.bokheim.se">Open in browser</a>
         </div>
@@ -926,7 +908,6 @@
       <div class="showcase-copy">
         <h2 id="sync-heading">Sync your reading across devices</h2>
         <p class="shots-copy">With a free account, your books, annotations and reading positions sync automatically between devices. Continue reading on your computer, phone or Kobo from where you stopped.</p>
-        <p class="shots-copy"><a href="/dark/kobo/">Install Bokheim on your Kobo</a></p>
       </div>
       <div id="reading-sync" class="device-stage">
         <div class="device-row sync-row">
@@ -956,7 +937,6 @@
       <div class="showcase-copy">
         <h2 id="folders-heading">Keep your folder structure</h2>
         <p class="shots-copy">Existing folder structures are preserved and kept up to date. Each change you do on disk appears in Bokheim and vice versa.</p>
-        <p class="shots-copy"><a href="/kobo/#usb-books">Add books to your Kobo by USB</a></p>
       </div>
       <figure id="folders" class="shot">
         <picture class="theme-image"><img src="/screenshots/dark/folders-overview-20261027.webp" width="1652" height="722" loading="lazy" decoding="async" alt="Bokheim showing eight personal folders, including Book Club Picks, Dad’s recommendations and To Read Next, with books inside each." sizes="(max-width: 672px) calc(100vw - 48px), (max-width: 896px) calc(100vw - 80px), (max-width: 1168px) calc(64vw - 53px), 693px" srcset="/screenshots/dark/responsive/folders-overview-20261027-0b6b225a-240.webp 240w, /screenshots/dark/responsive/folders-overview-20261027-0b6b225a-480.webp 480w, /screenshots/dark/responsive/folders-overview-20261027-0b6b225a-640.webp 640w, /screenshots/dark/responsive/folders-overview-20261027-0b6b225a-960.webp 960w, /screenshots/dark/responsive/folders-overview-20261027-0b6b225a-1280.webp 1280w, /screenshots/dark/folders-overview-20261027.webp 1652w"></picture>
@@ -1025,8 +1005,6 @@
 
 
   <footer style="padding: 1.5rem; text-align: center;">
-    <a href="/dark/kobo/">Kobo guide</a>
-    <span aria-hidden="true"> · </span>
     <a href="/dark/privacy/">Privacy Policy</a>
     <span aria-hidden="true"> · </span>
     <a href="/dark/terms/">Terms of Service</a>

@@ -24,12 +24,4 @@
     document.querySelector("#download-label").textContent = platformName;
   }
 
-  // Without JavaScript, the native menu still offers both Kobo installers.
-  document.querySelector("#kobo-install").hidden = true;
-  const installer = document.querySelector(`#kobo-install [data-os="${os}"]`);
-  if (installer && !(os === "linux" && /arm|aarch/i.test(`${navigator.platform} ${userAgent}`))) {
-    const kobo = document.querySelector("#kobo-download");
-    kobo.href = installer.href;
-    kobo.hidden = false;
-  }
 })();
