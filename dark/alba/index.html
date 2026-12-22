@@ -68,8 +68,6 @@
     flex-direction: column;
     width: min(100% - 2rem, 75rem);
     margin: 0 auto;
-    border-right: 1px solid var(--sage);
-    border-left: 1px solid var(--sage);
   }
 
   /* Hero and feature row together occupy exactly one screen, with the hero
@@ -82,10 +80,9 @@
     /* A floor rather than a fixed height: the hero's own type is capped by vh
        so the pair normally lands inside one screen, but if it ever needs more
        (browser zoom, large system text) the row grows past the fold instead of
-       having its text clipped. Minus the hairline so the border under the row
-       falls on the last visible pixel rather than the first one below it. */
-    min-height: calc(100vh - 1px);
-    min-height: calc(100dvh - 1px);
+       having its text clipped. */
+    min-height: 100vh;
+    min-height: 100dvh;
     flex-direction: column;
   }
 
@@ -366,14 +363,11 @@
     max-height: 50dvh;
     flex: 0 0 auto;
     grid-template-columns: repeat(3, 1fr);
-    border-top: 1px solid var(--sage);
   }
 
   .feature {
     padding: clamp(1rem, 2.5vh, 1.5rem) 1.5rem;
   }
-
-  .feature + .feature { border-left: 1px solid var(--sage); }
 
   .feature h2 {
     margin: 0;
@@ -521,7 +515,6 @@
   /* The sync animation shows a page change on the computer, then the phone. */
   .sync {
     padding: 4rem 1.5rem;
-    border-top: 1px solid var(--sage);
   }
 
   /* Match the frames to the sync captures to keep the reader content visible. */
@@ -553,7 +546,6 @@
 
   .shots {
     padding: 4rem 1.5rem;
-    border-top: 1px solid var(--sage);
   }
 
   /* Headings, prose and screenshots share the same left edge. */
@@ -599,7 +591,6 @@
     display: block;
     width: 100%;
     height: auto;
-    border: 1px solid var(--sage);
     border-radius: 0.35rem;
   }
 
@@ -756,11 +747,6 @@
     .viewport { height: auto; }
 
     .features { grid-template-columns: 1fr; }
-
-    .feature + .feature {
-      border-top: 1px solid var(--sage);
-      border-left: 0;
-    }
 
     /* The laptop fills its line; the handhelds keep its total frame height. */
     .device-row {
@@ -968,7 +954,7 @@
     </div>
   </section>
 
-  <footer style="padding: 1.5rem; border-top: 1px solid var(--sage); text-align: center;">
+  <footer style="padding: 1.5rem; text-align: center;">
     <a href="/dark/privacy/">Privacy Policy</a>
     <span aria-hidden="true"> · </span>
     <a href="/dark/terms/">Terms of Service</a>
