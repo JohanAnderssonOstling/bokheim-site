@@ -427,26 +427,17 @@
     line-height: 1.2;
   }
 
-  /* The device rows sit in the same measure as the screenshots below them, and
-     each is the measuring stick for its own frames. */
   .device-stage {
-    width: min(100vw - 5rem, 68rem);
-    margin: 1.5rem auto 0;
-    container-type: inline-size;
+    min-width: 0;
+    width: 100%;
+    margin: 0;
   }
 
   .device-row {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 2rem;
-    /* One height drives the whole row: each frame subtracts its own bezel from
-       it and lets its aspect ratio decide the width, so the three come out the
-       same height in different shapes. The height itself is solved from the
-       section width — the three aspect ratios sum to 3.011, and 1.31rem is the
-       bezels and gaps that stay fixed however tall the row gets — so the row
-       fills its section exactly. */
-    --frame-height: calc((100cqw - 1.31rem) / 3.011);
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+    align-items: end;
+    gap: 1.5rem;
   }
 
   .device {
@@ -462,7 +453,7 @@
     box-shadow: var(--screenshot-shadow);
   }
 
-  /* Height comes from the row; width follows from the aspect ratio. */
+  /* The device images follow the available column width. */
   .device-screen img {
     display: block;
     width: auto;
@@ -472,7 +463,7 @@
     object-position: left top;
   }
 
-  .laptop { width: auto; }
+  .laptop { min-width: 0; width: 100%; }
 
   .laptop .device-screen {
     padding: 0.55rem 0.55rem 0.85rem;
@@ -480,10 +471,11 @@
     background: var(--device-case);
   }
 
-  /* Include both borders, the lid padding and the base in the shared height. */
+  /* The image keeps its aspect ratio inside the laptop frame. */
   .laptop .device-screen img {
     aspect-ratio: 16 / 10;
-    height: calc(var(--frame-height) - 2.1rem - 2px);
+    width: 100%;
+    height: auto;
   }
 
   /* The base sits under the lid. It used to overhang the way a hinge reads from
@@ -541,7 +533,7 @@
     transform: translateX(-50%);
   }
 
-  .phone { width: auto; }
+  .phone { min-width: 0; width: 100%; }
 
   .phone .device-screen {
     padding: 0.4rem;
@@ -551,18 +543,15 @@
 
   .phone .device-screen img {
     aspect-ratio: 9 / 16;
-    height: calc(var(--frame-height) - 0.8rem - 2px);
+    width: 100%;
+    height: auto;
     border-radius: 0.75rem;
   }
 
   /* The sync animation shows a page change on the computer, then the phone. */
-  .sync {
-    padding: 4rem 1.5rem;
-  }
+  .sync { padding: 0; }
 
   /* Match the frames to the sync captures to keep the reader content visible. */
-  .sync-row { --frame-height: calc((100cqw - 0.16rem) / 2.24); }
-
   .sync-row .laptop .device-screen img { aspect-ratio: 2561 / 1514; }
 
   .sync-row .phone .device-screen img { aspect-ratio: 831 / 1516; }
@@ -588,19 +577,35 @@
   }
 
   .shots {
-    padding: 4rem 1.5rem;
-  }
-
-  /* Headings, prose and screenshots share the same left edge. */
-  .shots-inner {
-    width: min(100vw - 5rem, 68rem);
+    width: min(100% - 3rem, 68rem);
     margin: 0 auto;
+    padding: 4rem 0;
   }
 
-  /* Every screenshot on the page is introduced the same way: one heading style,
-     one measure, one paragraph beneath it. */
-  .shots h2,
-  .sync h2 {
+  .showcase-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    grid-template-areas: "copy media";
+    align-items: center;
+    gap: clamp(1.5rem, 4vw, 3rem);
+  }
+
+  .showcase-row + .showcase-row { margin-top: 5rem; }
+
+  .showcase-row:nth-child(even) {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-areas: "media copy";
+  }
+
+  .showcase-copy {
+    grid-area: copy;
+    min-width: 0;
+  }
+
+  .showcase-row > .shot,
+  .showcase-row > .device-stage { grid-area: media; }
+
+  .shots h2 {
     margin: 0;
     color: var(--ink);
     font-size: clamp(1.6rem, 3.5vw, 2.1rem);
@@ -610,23 +615,26 @@
     line-height: 1.15;
   }
 
-  /* Room between one screenshot and the heading of the next. */
-  .shot + h2,
-  .shot + .annotation-section,
-  .annotation-section + h2 { margin-top: 4rem; }
-
-  .shots-copy {
-    max-width: 52rem;
-    margin: 1rem 0 0;
-    font-size: clamp(1rem, 1.8vw, 1.1rem);
-    hyphens: auto;
-    text-align: left;
+  .showcase-copy h3 {
+    margin: 1.5rem 0 0;
+    color: var(--ink);
+    font-size: 1.25rem;
+    font-weight: 400;
+    line-height: 1.25;
   }
 
-  /* Screenshots fill the shared column while prose keeps its reading measure. */
+  .shots-copy {
+    margin: 1rem 0 0;
+    font-size: 1.05rem;
+    line-height: 1.6;
+  }
+
+  .showcase-copy h3 + .shots-copy { margin-top: 0.5rem; }
+
   .shot {
+    min-width: 0;
     width: 100%;
-    margin: 1.5rem 0 0;
+    margin: 0;
   }
 
   .shot img,
@@ -644,42 +652,21 @@
     box-shadow: var(--screenshot-shadow);
   }
 
-  .annotation-showcase {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(1.5rem, 3vw, 3rem);
-    align-items: start;
-  }
-
   .annotation-points {
-    margin: 0;
-    padding-left: 1.15rem;
-    font-size: clamp(1rem, 1.8vw, 1.1rem);
-    line-height: 1.7;
-  }
-
-  .catalog-points {
-    margin-bottom: 0;
-    padding-left: 1.15rem;
-  }
-
-  .annotation-points li + li,
-  .catalog-points li + li { margin-top: 0.5rem; }
-
-  .annotation-points ul {
     margin: 0.5rem 0 0;
-    padding-left: 1.25rem;
+    padding-left: 1.15rem;
+    font-size: 1.05rem;
+    line-height: 1.6;
   }
 
-  .annotation-image {
-    min-width: 0;
-    margin: 0;
-  }
+  .annotation-points li + li { margin-top: 0.3rem; }
 
-  .annotation-image picture { display: block; }
-
-  @media (max-width: 640px) {
-    .annotation-showcase { grid-template-columns: 1fr; }
+  @media (max-width: 56rem) {
+    .showcase-row,
+    .showcase-row:nth-child(even) {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "copy" "media";
+    }
   }
 
   .shot figcaption {
@@ -802,21 +789,13 @@
       grid-template-columns: 1fr;
     }
 
-    /* The laptop fills its line; the handhelds keep its total frame height. */
-    .device-row {
-      flex-wrap: wrap;
-      gap: 1rem;
-      column-gap: clamp(0px, calc(10vw - 2rem), 1rem);
-      --frame-height: calc((100cqw - 1.1rem - 2px) / 1.6 + 2.1rem + 2px);
-    }
+    .shots { width: calc(100% - 2rem); }
 
-    .laptop {
-      flex-basis: 100%;
-      margin-bottom: 1rem;
-    }
+    .sync-row { grid-template-columns: minmax(0, 1fr); }
 
-    .sync-row {
-      --frame-height: calc((100cqw - 1.1rem - 2px) / 1.69155 + 2.1rem + 2px);
+    .sync-row .phone {
+      width: 34%;
+      justify-self: center;
     }
   }
 </style>
@@ -941,95 +920,96 @@
   </section>
   </div>
 
-  <section class="sync" aria-labelledby="sync-heading">
-    <div class="shots-inner">
-      <h2 id="sync-heading">Sync your reading across devices</h2>
-      <p class="shots-copy">With a free account, your books, annotations and reading positions sync automatically between devices. Continue reading on your computer, phone or Kobo from where you stopped.</p>
-    </div>
+  <div class="shots">
 
-    <div id="reading-sync" class="device-stage">
-      <div class="device-row sync-row">
-        <figure class="device laptop">
-          <div class="device-screen">
-            <div class="page-stack">
-              <picture class="theme-image"><img class="page-a" src="/screenshots/sync-computer-a.webp" width="1536" height="908" loading="lazy" decoding="async" alt="A book open on a computer." srcset="/screenshots/responsive/sync-computer-a-ebc9c5e6-240.webp 240w, /screenshots/responsive/sync-computer-a-ebc9c5e6-480.webp 480w, /screenshots/responsive/sync-computer-a-ebc9c5e6-640.webp 640w, /screenshots/responsive/sync-computer-a-ebc9c5e6-960.webp 960w, /screenshots/responsive/sync-computer-a-ebc9c5e6-1280.webp 1280w, /screenshots/sync-computer-a.webp 1536w" sizes="(max-width: 672px) calc(100vw - 100px), (max-width: 1168px) calc(75.5vw - 123px), 760px"></picture>
-              <picture class="theme-image"><img class="page-b" src="/screenshots/sync-computer-b.webp" width="1536" height="908" loading="lazy" decoding="async" alt="The same book on the computer, a page later." srcset="/screenshots/responsive/sync-computer-b-86dc1dd5-240.webp 240w, /screenshots/responsive/sync-computer-b-86dc1dd5-480.webp 480w, /screenshots/responsive/sync-computer-b-86dc1dd5-640.webp 640w, /screenshots/responsive/sync-computer-b-86dc1dd5-960.webp 960w, /screenshots/responsive/sync-computer-b-86dc1dd5-1280.webp 1280w, /screenshots/sync-computer-b.webp 1536w" sizes="(max-width: 672px) calc(100vw - 100px), (max-width: 1168px) calc(75.5vw - 123px), 760px"></picture>
-            </div>
-          </div>
-          <div class="device-base"></div>
-        </figure>
-
-        <figure class="device phone">
-          <div class="device-screen">
-            <div class="page-stack">
-              <picture class="theme-image"><img class="page-a" src="/screenshots/sync-phone-a.webp" width="520" height="949" loading="lazy" decoding="async" alt="The same book open on a phone." srcset="/screenshots/responsive/sync-phone-a-d964fb1b-240.webp 240w, /screenshots/responsive/sync-phone-a-d964fb1b-480.webp 480w, /screenshots/sync-phone-a.webp 520w" sizes="(max-width: 672px) calc(32.4vw - 21px), (max-width: 1168px) calc(24.5vw - 29px), 260px"></picture>
-              <picture class="theme-image"><img class="page-b" src="/screenshots/sync-phone-b.webp" width="520" height="949" loading="lazy" decoding="async" alt="The same book on the phone, following the computer to the next page." srcset="/screenshots/responsive/sync-phone-b-f7b01f7d-240.webp 240w, /screenshots/responsive/sync-phone-b-f7b01f7d-480.webp 480w, /screenshots/sync-phone-b.webp 520w" sizes="(max-width: 672px) calc(32.4vw - 21px), (max-width: 1168px) calc(24.5vw - 29px), 260px"></picture>
-            </div>
-          </div>
-        </figure>
+    <section class="showcase-row sync" aria-labelledby="sync-heading">
+      <div class="showcase-copy">
+        <h2 id="sync-heading">Sync your reading across devices</h2>
+        <p class="shots-copy">With a free account, your books, annotations and reading positions sync automatically between devices. Continue reading on your computer, phone or Kobo from where you stopped.</p>
       </div>
-    </div>
-  </section>
+      <div id="reading-sync" class="device-stage">
+        <div class="device-row sync-row">
+          <figure class="device laptop">
+            <div class="device-screen">
+              <div class="page-stack">
+                <picture class="theme-image"><img class="page-a" src="/screenshots/sync-computer-a.webp" width="1536" height="908" loading="lazy" decoding="async" alt="A book open on a computer." srcset="/screenshots/responsive/sync-computer-a-ebc9c5e6-240.webp 240w, /screenshots/responsive/sync-computer-a-ebc9c5e6-480.webp 480w, /screenshots/responsive/sync-computer-a-ebc9c5e6-640.webp 640w, /screenshots/responsive/sync-computer-a-ebc9c5e6-960.webp 960w, /screenshots/responsive/sync-computer-a-ebc9c5e6-1280.webp 1280w, /screenshots/sync-computer-a.webp 1536w" sizes="(max-width: 672px) calc(100vw - 68px), (max-width: 896px) calc(75vw - 98px), (max-width: 1168px) calc(48vw - 78px), 482px"></picture>
+                <picture class="theme-image"><img class="page-b" src="/screenshots/sync-computer-b.webp" width="1536" height="908" loading="lazy" decoding="async" alt="The same book on the computer, a page later." srcset="/screenshots/responsive/sync-computer-b-86dc1dd5-240.webp 240w, /screenshots/responsive/sync-computer-b-86dc1dd5-480.webp 480w, /screenshots/responsive/sync-computer-b-86dc1dd5-640.webp 640w, /screenshots/responsive/sync-computer-b-86dc1dd5-960.webp 960w, /screenshots/responsive/sync-computer-b-86dc1dd5-1280.webp 1280w, /screenshots/sync-computer-b.webp 1536w" sizes="(max-width: 672px) calc(100vw - 68px), (max-width: 896px) calc(75vw - 98px), (max-width: 1168px) calc(48vw - 78px), 482px"></picture>
+              </div>
+            </div>
+            <div class="device-base"></div>
+          </figure>
 
-  <section class="shots" aria-label="Screenshots">
-    <div class="shots-inner">
-      <h2 id="folders-heading">Keep your folder structure</h2>
-      <p class="shots-copy">Existing folder structures are preserved and kept up to date.</p>
-
-      <figure id="folders" class="shot">
-        <picture class="theme-image"><img src="/screenshots/folders-overview-20261027.webp" width="1652" height="722" loading="lazy" decoding="async" alt="Bokheim showing eight personal folders, including Book Club Picks, Dad’s recommendations and To Read Next, with books inside each." srcset="/screenshots/responsive/folders-overview-20261027-84deeba0-240.webp 240w, /screenshots/responsive/folders-overview-20261027-84deeba0-480.webp 480w, /screenshots/responsive/folders-overview-20261027-84deeba0-640.webp 640w, /screenshots/responsive/folders-overview-20261027-84deeba0-960.webp 960w, /screenshots/responsive/folders-overview-20261027-84deeba0-1280.webp 1280w, /screenshots/folders-overview-20261027.webp 1652w" sizes="(max-width: 1168px) calc(100vw - 80px), 1088px"></picture>
-      </figure>
-
-      <section id="annotations" class="annotation-section" aria-labelledby="annotations-heading">
-        <h2 id="annotations-heading">Take notes as you read</h2>
-        <div class="shot annotation-showcase">
-          <ul class="annotation-points">
-            <li><strong>Recurring notes:</strong> Keep track of concepts and characters with notes that appear whenever those concepts or characters are mentioned in your book or across your library.</li>
-            <li><strong>Export annotations:</strong>
-              <ul>
-                <li>Markdown</li>
-                <li>PDF file</li>
-                <li>EPUB to Foliate and Readest</li>
-              </ul>
-            </li>
-          </ul>
-          <figure class="annotation-image">
-            <picture class="theme-image"><img src="/screenshots/annotations-prince-c801dbb9.webp" width="1280" height="743" loading="lazy" decoding="async" alt="The Prince open in Bokheim with highlighted text and the annotation editor showing note, style and colour controls." srcset="/screenshots/responsive/annotations-prince-c801dbb9-c801dbb9-240.webp 240w, /screenshots/responsive/annotations-prince-c801dbb9-c801dbb9-480.webp 480w, /screenshots/responsive/annotations-prince-c801dbb9-c801dbb9-640.webp 640w, /screenshots/responsive/annotations-prince-c801dbb9-c801dbb9-960.webp 960w, /screenshots/annotations-prince-c801dbb9.webp 1280w" sizes="(max-width: 640px) calc(100vw - 80px), (max-width: 1168px) calc(48.5vw - 40px), 523px"></picture>
+          <figure class="device phone">
+            <div class="device-screen">
+              <div class="page-stack">
+                <picture class="theme-image"><img class="page-a" src="/screenshots/sync-phone-a.webp" width="520" height="949" loading="lazy" decoding="async" alt="The same book open on a phone." srcset="/screenshots/responsive/sync-phone-a-d964fb1b-240.webp 240w, /screenshots/responsive/sync-phone-a-d964fb1b-480.webp 480w, /screenshots/sync-phone-a.webp 520w" sizes="(max-width: 672px) calc(34vw - 31px), (max-width: 896px) calc(25vw - 37px), (max-width: 1168px) calc(16vw - 30px), 155px"></picture>
+                <picture class="theme-image"><img class="page-b" src="/screenshots/sync-phone-b.webp" width="520" height="949" loading="lazy" decoding="async" alt="The same book on the phone, following the computer to the next page." srcset="/screenshots/responsive/sync-phone-b-f7b01f7d-240.webp 240w, /screenshots/responsive/sync-phone-b-f7b01f7d-480.webp 480w, /screenshots/sync-phone-b.webp 520w" sizes="(max-width: 672px) calc(34vw - 31px), (max-width: 896px) calc(25vw - 37px), (max-width: 1168px) calc(16vw - 30px), 155px"></picture>
+              </div>
+            </div>
           </figure>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <h2>Automatic categorization</h2>
-      <p class="shots-copy">Your books are automatically categorized into a subject hierarchy using data embedded in your files and publicly available data.</p>
-
-      <figure class="shot">
-        <picture class="theme-image"><img src="/screenshots/subjects-graph-9d002589.webp" width="1920" height="840" loading="lazy" decoding="async" alt="The Böcker library's subjects in graph view, with all category branches visible." srcset="/screenshots/responsive/subjects-graph-9d002589-8de13b4d-240.webp 240w, /screenshots/responsive/subjects-graph-9d002589-8de13b4d-480.webp 480w, /screenshots/responsive/subjects-graph-9d002589-8de13b4d-640.webp 640w, /screenshots/responsive/subjects-graph-9d002589-8de13b4d-960.webp 960w, /screenshots/responsive/subjects-graph-9d002589-8de13b4d-1280.webp 1280w, /screenshots/subjects-graph-9d002589.webp 1920w" sizes="(max-width: 1168px) calc(100vw - 80px), 1088px"></picture>
+    <section class="showcase-row" aria-labelledby="folders-heading">
+      <div class="showcase-copy">
+        <h2 id="folders-heading">Keep your folder structure</h2>
+        <p class="shots-copy">Existing folder structures are preserved and kept up to date.</p>
+      </div>
+      <figure id="folders" class="shot">
+        <picture class="theme-image"><img src="/screenshots/folders-overview-20261027.webp" width="1652" height="722" loading="lazy" decoding="async" alt="Bokheim showing eight personal folders, including Book Club Picks, Dad’s recommendations and To Read Next, with books inside each." srcset="/screenshots/responsive/folders-overview-20261027-84deeba0-240.webp 240w, /screenshots/responsive/folders-overview-20261027-84deeba0-480.webp 480w, /screenshots/responsive/folders-overview-20261027-84deeba0-640.webp 640w, /screenshots/responsive/folders-overview-20261027-84deeba0-960.webp 960w, /screenshots/responsive/folders-overview-20261027-84deeba0-1280.webp 1280w, /screenshots/folders-overview-20261027.webp 1652w" sizes="(max-width: 672px) calc(100vw - 48px), (max-width: 896px) calc(100vw - 80px), (max-width: 1168px) calc(64vw - 53px), 693px"></picture>
       </figure>
+    </section>
 
-      <h2>Find your next read</h2>
-      <ul class="shots-copy catalog-points">
-        <li><strong>Built-in catalog:</strong> Browse over 5000 curated public domain ebooks and audiobooks.</li>
-        <li><strong>OPDS catalogs:</strong> Browse and download books from Kavita, calibre, Komga, Booklore and other OPDS catalogs.</li>
-        <li><strong>Web browser:</strong> Find and download books with Bokheim’s built-in browser.</li>
-      </ul>
+    <section id="annotations" class="showcase-row" aria-labelledby="annotations-heading">
+      <div class="showcase-copy">
+        <h2 id="annotations-heading">Take notes as you read</h2>
+        <h3>Recurring notes</h3>
+        <p class="shots-copy">Keep track of concepts and characters with notes that appear whenever those concepts or characters are mentioned in your book or across your library.</p>
+        <h3>Export annotations</h3>
+        <ul class="annotation-points"><li>Markdown</li><li>PDF file</li><li>EPUB to Foliate and Readest</li></ul>
+      </div>
+      <figure class="shot">
+        <picture class="theme-image"><img src="/screenshots/annotations-prince-c801dbb9.webp" width="1280" height="743" loading="lazy" decoding="async" alt="The Prince open in Bokheim with highlighted text and the annotation editor showing note, style and colour controls." srcset="/screenshots/responsive/annotations-prince-c801dbb9-c801dbb9-240.webp 240w, /screenshots/responsive/annotations-prince-c801dbb9-c801dbb9-480.webp 480w, /screenshots/responsive/annotations-prince-c801dbb9-c801dbb9-640.webp 640w, /screenshots/responsive/annotations-prince-c801dbb9-c801dbb9-960.webp 960w, /screenshots/annotations-prince-c801dbb9.webp 1280w" sizes="(max-width: 672px) calc(100vw - 48px), (max-width: 896px) calc(100vw - 80px), (max-width: 1168px) calc(64vw - 53px), 693px"></picture>
+      </figure>
+    </section>
 
+    <section class="showcase-row" aria-labelledby="categories-heading">
+      <div class="showcase-copy">
+        <h2 id="categories-heading">Automatic categorization</h2>
+        <p class="shots-copy">Your books are automatically categorized into a subject hierarchy using data embedded in your files and publicly available data.</p>
+      </div>
+      <figure class="shot">
+        <picture class="theme-image"><img src="/screenshots/subjects-graph-9d002589.webp" width="1920" height="840" loading="lazy" decoding="async" alt="The Böcker library's subjects in graph view, with all category branches visible." srcset="/screenshots/responsive/subjects-graph-9d002589-8de13b4d-240.webp 240w, /screenshots/responsive/subjects-graph-9d002589-8de13b4d-480.webp 480w, /screenshots/responsive/subjects-graph-9d002589-8de13b4d-640.webp 640w, /screenshots/responsive/subjects-graph-9d002589-8de13b4d-960.webp 960w, /screenshots/responsive/subjects-graph-9d002589-8de13b4d-1280.webp 1280w, /screenshots/subjects-graph-9d002589.webp 1920w" sizes="(max-width: 672px) calc(100vw - 48px), (max-width: 896px) calc(100vw - 80px), (max-width: 1168px) calc(64vw - 53px), 693px"></picture>
+      </figure>
+    </section>
+
+    <section class="showcase-row" aria-labelledby="catalog-heading">
+      <div class="showcase-copy">
+        <h2 id="catalog-heading">Find your next read</h2>
+        <h3>Built-in catalog</h3><p class="shots-copy">Browse over 5000 curated public domain ebooks and audiobooks.</p>
+        <h3>OPDS catalogs</h3><p class="shots-copy">Browse and download books from Kavita, calibre, Komga, Booklore and other OPDS catalogs.</p>
+        <h3>Web browser</h3><p class="shots-copy">Find and download books with Bokheim’s built-in browser.</p>
+      </div>
       <figure id="catalog-library" class="shot">
         <div class="catalog-sequence" role="img" aria-label="Browsing the catalog, pressing Add to library for Pride and Prejudice, pressing Read on the downloaded book, and reading with the sidebar hidden, with brief crossfades between scenes.">
-          <picture class="theme-image"><img src="/screenshots/catalog-overview.webp" width="1632" height="820" loading="lazy" decoding="async" alt="Bokheim catalog search results for Jane Austen, with ebook and audiobook covers." srcset="/screenshots/responsive/catalog-overview-ec274f67-240.webp 240w, /screenshots/responsive/catalog-overview-ec274f67-480.webp 480w, /screenshots/responsive/catalog-overview-ec274f67-640.webp 640w, /screenshots/responsive/catalog-overview-ec274f67-960.webp 960w, /screenshots/responsive/catalog-overview-ec274f67-1280.webp 1280w, /screenshots/catalog-overview.webp 1632w" sizes="(max-width: 1168px) calc(100vw - 80px), 1088px"></picture>
-          <picture class="theme-image"><img src="/screenshots/catalog-add.webp" width="1632" height="820" loading="lazy" decoding="async" alt="Pride and Prejudice by Jane Austen in the Bokheim catalog, with its description and Add to library button." srcset="/screenshots/responsive/catalog-add-0269540a-240.webp 240w, /screenshots/responsive/catalog-add-0269540a-480.webp 480w, /screenshots/responsive/catalog-add-0269540a-640.webp 640w, /screenshots/responsive/catalog-add-0269540a-960.webp 960w, /screenshots/responsive/catalog-add-0269540a-1280.webp 1280w, /screenshots/catalog-add.webp 1632w" sizes="(max-width: 1168px) calc(100vw - 80px), 1088px"></picture>
-          <picture class="theme-image"><img src="/screenshots/catalog-read.webp" width="1632" height="820" loading="lazy" decoding="async" alt="Pride and Prejudice added to the library, with its table of contents and Read button." srcset="/screenshots/responsive/catalog-read-05b839da-240.webp 240w, /screenshots/responsive/catalog-read-05b839da-480.webp 480w, /screenshots/responsive/catalog-read-05b839da-640.webp 640w, /screenshots/responsive/catalog-read-05b839da-960.webp 960w, /screenshots/responsive/catalog-read-05b839da-1280.webp 1280w, /screenshots/catalog-read.webp 1632w" sizes="(max-width: 1168px) calc(100vw - 80px), 1088px"></picture>
-          <picture class="theme-image"><img src="/screenshots/catalog-reader.webp" width="1632" height="820" loading="lazy" decoding="async" alt="Pride and Prejudice open in Bokheim in a two-column reading view with the sidebar hidden." srcset="/screenshots/responsive/catalog-reader-dc6a3d41-240.webp 240w, /screenshots/responsive/catalog-reader-dc6a3d41-480.webp 480w, /screenshots/responsive/catalog-reader-dc6a3d41-640.webp 640w, /screenshots/responsive/catalog-reader-dc6a3d41-960.webp 960w, /screenshots/responsive/catalog-reader-dc6a3d41-1280.webp 1280w, /screenshots/catalog-reader.webp 1632w" sizes="(max-width: 1168px) calc(100vw - 80px), 1088px"></picture>
+          <picture class="theme-image"><img src="/screenshots/catalog-overview.webp" width="1632" height="820" loading="lazy" decoding="async" alt="Bokheim catalog search results for Jane Austen, with ebook and audiobook covers." srcset="/screenshots/responsive/catalog-overview-ec274f67-240.webp 240w, /screenshots/responsive/catalog-overview-ec274f67-480.webp 480w, /screenshots/responsive/catalog-overview-ec274f67-640.webp 640w, /screenshots/responsive/catalog-overview-ec274f67-960.webp 960w, /screenshots/responsive/catalog-overview-ec274f67-1280.webp 1280w, /screenshots/catalog-overview.webp 1632w" sizes="(max-width: 672px) calc(100vw - 48px), (max-width: 896px) calc(100vw - 80px), (max-width: 1168px) calc(64vw - 53px), 693px"></picture>
+          <picture class="theme-image"><img src="/screenshots/catalog-add.webp" width="1632" height="820" loading="lazy" decoding="async" alt="Pride and Prejudice by Jane Austen in the Bokheim catalog, with its description and Add to library button." srcset="/screenshots/responsive/catalog-add-0269540a-240.webp 240w, /screenshots/responsive/catalog-add-0269540a-480.webp 480w, /screenshots/responsive/catalog-add-0269540a-640.webp 640w, /screenshots/responsive/catalog-add-0269540a-960.webp 960w, /screenshots/responsive/catalog-add-0269540a-1280.webp 1280w, /screenshots/catalog-add.webp 1632w" sizes="(max-width: 672px) calc(100vw - 48px), (max-width: 896px) calc(100vw - 80px), (max-width: 1168px) calc(64vw - 53px), 693px"></picture>
+          <picture class="theme-image"><img src="/screenshots/catalog-read.webp" width="1632" height="820" loading="lazy" decoding="async" alt="Pride and Prejudice added to the library, with its table of contents and Read button." srcset="/screenshots/responsive/catalog-read-05b839da-240.webp 240w, /screenshots/responsive/catalog-read-05b839da-480.webp 480w, /screenshots/responsive/catalog-read-05b839da-640.webp 640w, /screenshots/responsive/catalog-read-05b839da-960.webp 960w, /screenshots/responsive/catalog-read-05b839da-1280.webp 1280w, /screenshots/catalog-read.webp 1632w" sizes="(max-width: 672px) calc(100vw - 48px), (max-width: 896px) calc(100vw - 80px), (max-width: 1168px) calc(64vw - 53px), 693px"></picture>
+          <picture class="theme-image"><img src="/screenshots/catalog-reader.webp" width="1632" height="820" loading="lazy" decoding="async" alt="Pride and Prejudice open in Bokheim in a two-column reading view with the sidebar hidden." srcset="/screenshots/responsive/catalog-reader-dc6a3d41-240.webp 240w, /screenshots/responsive/catalog-reader-dc6a3d41-480.webp 480w, /screenshots/responsive/catalog-reader-dc6a3d41-640.webp 640w, /screenshots/responsive/catalog-reader-dc6a3d41-960.webp 960w, /screenshots/responsive/catalog-reader-dc6a3d41-1280.webp 1280w, /screenshots/catalog-reader.webp 1632w" sizes="(max-width: 672px) calc(100vw - 48px), (max-width: 896px) calc(100vw - 80px), (max-width: 1168px) calc(64vw - 53px), 693px"></picture>
         </div>
       </figure>
+    </section>
 
-      <h2 id="listen-heading">Have your books read aloud</h2>
-      <p class="shots-copy">Have your ebooks read aloud with text to speech. Choose from device voices or built-in Bokheim voices.</p>
-
-      <nav class="narration-voices" aria-label="Reading voice">
+    <section class="showcase-row" aria-labelledby="listen-heading">
+      <div class="showcase-copy">
+        <h2 id="listen-heading">Have your books read aloud</h2>
+        <p class="shots-copy">Have your ebooks read aloud with text to speech. Choose from device voices or built-in Bokheim voices.</p>
+        <nav class="narration-voices" aria-label="Reading voice">
         <a href="/light/#listen" aria-current="page">George</a>
         <a href="/light/alba/#listen">Alba</a>
       </nav>
-
+      </div>
       <figure id="listen" class="shot narration-sample">
         <figcaption>George</figcaption>
         <video id="tts-george" src="/screenshots/tts-george-46436558.mp4" controls playsinline preload="none" width="1632" height="944" aria-label="Pride and Prejudice read aloud by George, with synchronized passage highlighting" data-poster="/screenshots/tts-george-4e5bfc66.webp" data-poster-srcset="/screenshots/responsive/tts-george-4e5bfc66-4e5bfc66-240.webp 240w, /screenshots/responsive/tts-george-4e5bfc66-4e5bfc66-480.webp 480w, /screenshots/responsive/tts-george-4e5bfc66-4e5bfc66-640.webp 640w, /screenshots/responsive/tts-george-4e5bfc66-4e5bfc66-960.webp 960w, /screenshots/responsive/tts-george-4e5bfc66-4e5bfc66-1280.webp 1280w, /screenshots/tts-george-4e5bfc66.webp 1632w" data-dark-poster-srcset="/screenshots/dark/responsive/tts-george-4e5bfc66-3001eb46-240.webp 240w, /screenshots/dark/responsive/tts-george-4e5bfc66-3001eb46-480.webp 480w, /screenshots/dark/responsive/tts-george-4e5bfc66-3001eb46-640.webp 640w, /screenshots/dark/responsive/tts-george-4e5bfc66-3001eb46-960.webp 960w, /screenshots/dark/responsive/tts-george-4e5bfc66-3001eb46-1280.webp 1280w, /screenshots/dark/tts-george-4e5bfc66.webp 1632w">
@@ -1037,9 +1017,10 @@
           <p>Your browser does not support video. <a href="/screenshots/tts-george-46436558.mp4">Watch the George reading sample.</a></p>
         </video>
       </figure>
+    </section>
 
-    </div>
-  </section>
+  </div>
+
 
   <footer style="padding: 1.5rem; text-align: center;">
     <a href="/light/privacy/">Privacy Policy</a>
