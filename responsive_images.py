@@ -17,9 +17,9 @@ SIZES = {
     "sync-audiobook-phone": "(max-width: 672px) calc(33.4vw - 20px), (max-width: 1168px) calc(25vw - 30px), 262px",
     "sync-computer": "(max-width: 672px) calc(100vw - 100px), (max-width: 1168px) calc(75.5vw - 123px), 760px",
     "sync-phone": "(max-width: 672px) calc(32.4vw - 21px), (max-width: 1168px) calc(24.5vw - 29px), 260px",
-    "books-desktop": "(max-width: 672px) calc(100vw - 100px), (max-width: 1168px) calc(53.2vw - 111px), 511px",
-    "books-ereader": "(max-width: 672px) calc(53vw - 53px), (max-width: 1168px) calc(28.2vw - 58px), 271px",
-    "phone": "(max-width: 672px) calc(35.2vw - 23px), (max-width: 1168px) calc(18.7vw - 28px), 192px",
+    "books-desktop": "(max-width: 42rem) min(calc(86vw - 43px), 413px), (max-width: 56rem) 413px, min(calc(43.8vw - 37px), 472px)",
+    "books-ereader": "(max-width: 42rem) min(calc(30vw - 15px), 144px), (max-width: 56rem) 144px, min(calc(15.3vw - 13px), 165px)",
+    "phone": "(max-width: 42rem) min(calc(17.4vw - 8.7px), 84px), (max-width: 56rem) 84px, min(calc(8.9vw - 7.5px), 96px)",
     "annotations-prince": "(max-width: 640px) calc(100vw - 80px), (max-width: 1168px) calc(48.5vw - 40px), 523px",
 }
 

@@ -89,20 +89,16 @@
     flex-direction: column;
   }
 
-  /* Takes whatever height the feature row leaves. min-height: 0 is what lets it
-     shrink below its content on a short window instead of pushing the row past
-     the fold. */
+  /* Fill the space above the features, while allowing the screenshots and text
+     to increase the page height on small screens and short windows. */
   .hero {
     position: relative;
     display: flex;
-    min-height: 0;
-    /* Basis 0, not auto: the hero is whatever height the feature row leaves,
-       rather than its own content height minus a shrink. */
-    flex: 1 1 0;
+    flex: 1 0 auto;
     align-items: center;
     justify-content: center;
     padding: clamp(4.5rem, 8vh, 6rem) 1.5rem;
-    text-align: center;
+    text-align: left;
   }
 
   .hero-toolbar {
@@ -138,12 +134,94 @@
   .hero-toolbar .theme-control { margin: 0; }
 
   .hero-inner {
-    width: min(100%, 44rem);
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    grid-template-areas: "copy devices";
+    align-items: center;
+    gap: clamp(1.5rem, 3vw, 3rem);
+    width: min(100%, 68rem);
   }
 
+  .hero-copy {
+    grid-area: copy;
+    min-width: 0;
+  }
+
+  .hero-devices {
+    grid-area: devices;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    container-type: inline-size;
+  }
+
+  .hero-device {
+    position: absolute;
+    margin: 0;
+  }
+
+  .hero-device .hero-screen {
+    overflow: hidden;
+    padding: 1cqw;
+    border: 1px solid var(--sage);
+    background: var(--device-case);
+    box-shadow: 0 0.5rem 1.4rem var(--device-shadow);
+  }
+
+  .hero-device img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .hero-laptop {
+    top: 3%;
+    left: 0;
+    z-index: 1;
+    width: 88%;
+  }
+
+  .hero-laptop .hero-screen { border-radius: 1.5cqw 1.5cqw 0 0; }
+
+  .hero-laptop::after {
+    display: block;
+    height: 1.5cqw;
+    border-radius: 0 0 1.5cqw 1.5cqw;
+    background: linear-gradient(180deg, var(--sage), var(--warm-grey), var(--sage));
+    content: "";
+  }
+
+  .hero-kobo {
+    right: 0;
+    bottom: 2%;
+    z-index: 2;
+    width: 32%;
+  }
+
+  .hero-kobo .hero-screen {
+    padding-bottom: 3cqw;
+    border-radius: 1.5cqw;
+  }
+
+  .hero-kobo img { filter: grayscale(1) contrast(0.92); }
+
+  .hero-phone {
+    bottom: 0;
+    left: 51%;
+    z-index: 3;
+    width: 19%;
+  }
+
+  .hero-phone .hero-screen {
+    padding: 0.8cqw;
+    border-radius: 2.5cqw;
+  }
+
+  .hero-phone img { border-radius: 1.6cqw; }
+
   h1 {
-    max-width: 40rem;
-    margin: 0 auto;
+    max-width: 34rem;
+    margin: 0;
     color: var(--ink);
     font-size: clamp(1.65rem, min(3.2vw, 5vh), 2.5rem);
     font-style: normal;
@@ -155,8 +233,9 @@
 
   .download-actions {
     display: flex;
+    flex-wrap: wrap;
     align-items: flex-start;
-    justify-content: center;
+    justify-content: flex-start;
     gap: 0.65rem;
     margin-top: clamp(1rem, 3vh, 2rem);
   }
@@ -639,6 +718,25 @@
     color: var(--text);
   }
 
+  @media (max-width: 56rem) {
+    .hero { text-align: center; }
+
+    .hero-inner {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "devices" "copy";
+      gap: 1.5rem;
+    }
+
+    .hero-devices {
+      max-width: 30rem;
+      margin-inline: auto;
+    }
+
+    h1 { margin-inline: auto; }
+
+    .download-actions { justify-content: center; }
+  }
+
   @media (max-width: 42rem) {
     .page { width: calc(100% - 1rem); }
 
@@ -698,39 +796,58 @@
       </nav>
     </div>
     <div class="hero-inner">
-      <h1>One library for your books on Kobo, Android, Windows, macOS and Linux.</h1>
+      <div class="hero-devices">
+        <figure class="hero-device hero-laptop">
+          <div class="hero-screen">
+            <picture class="theme-image"><img src="/screenshots/books-desktop.webp" width="1920" height="1200" decoding="async" fetchpriority="high" alt="Bokheim library on a laptop, with book covers and sidebar navigation." srcset="/screenshots/responsive/books-desktop-3d43b113-240.webp 240w, /screenshots/responsive/books-desktop-3d43b113-480.webp 480w, /screenshots/responsive/books-desktop-3d43b113-640.webp 640w, /screenshots/responsive/books-desktop-3d43b113-960.webp 960w, /screenshots/responsive/books-desktop-3d43b113-1280.webp 1280w, /screenshots/books-desktop.webp 1920w" sizes="(max-width: 42rem) min(calc(86vw - 43px), 413px), (max-width: 56rem) 413px, min(calc(43.8vw - 37px), 472px)"></picture>
+          </div>
+        </figure>
+        <figure class="hero-device hero-kobo">
+          <div class="hero-screen">
+            <picture class="theme-image"><img src="/screenshots/books-ereader.webp" width="1160" height="1368" decoding="async" alt="Bokheim library on a Kobo, with book covers in a grid." srcset="/screenshots/responsive/books-ereader-73bac296-240.webp 240w, /screenshots/responsive/books-ereader-73bac296-480.webp 480w, /screenshots/responsive/books-ereader-73bac296-640.webp 640w, /screenshots/responsive/books-ereader-73bac296-960.webp 960w, /screenshots/books-ereader.webp 1160w" sizes="(max-width: 42rem) min(calc(30vw - 15px), 144px), (max-width: 56rem) 144px, min(calc(15.3vw - 13px), 165px)"></picture>
+          </div>
+        </figure>
+        <figure class="hero-device hero-phone">
+          <div class="hero-screen">
+            <picture class="theme-image"><img src="/screenshots/phone.webp" width="1080" height="1920" decoding="async" alt="Bokheim library on an Android phone, with book covers and bottom navigation." srcset="/screenshots/responsive/phone-81d67533-240.webp 240w, /screenshots/responsive/phone-81d67533-480.webp 480w, /screenshots/responsive/phone-81d67533-640.webp 640w, /screenshots/responsive/phone-81d67533-960.webp 960w, /screenshots/phone.webp 1080w" sizes="(max-width: 42rem) min(calc(17.4vw - 8.7px), 84px), (max-width: 56rem) 84px, min(calc(8.9vw - 7.5px), 96px)"></picture>
+          </div>
+        </figure>
+      </div>
+      <div class="hero-copy">
+        <h1>One library for your books on Kobo, Android, Windows, macOS and Linux.</h1>
 
-      <div class="download-actions">
-        <div class="download-split">
-          <a id="primary-download" href="https://github.com/JohanAnderssonOstling/bokheim-release/releases/latest">
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14"/>
-            </svg>
-            <span id="download-label">Download Bokheim</span>
-          </a>
+        <div class="download-actions">
+          <div class="download-split">
+            <a id="primary-download" href="https://github.com/JohanAnderssonOstling/bokheim-release/releases/latest">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14"/>
+              </svg>
+              <span id="download-label">Download Bokheim</span>
+            </a>
 
-          <details class="download-menu">
-            <summary aria-label="All download options"></summary>
+            <details class="download-menu">
+              <summary aria-label="All download options"></summary>
+              <ul class="download-menu-list">
+                <li><a data-os="linux" href="https://github.com/JohanAnderssonOstling/bokheim-release/releases/latest/download/Bokheim-x86_64.AppImage">Linux</a></li>
+                <li><a data-os="windows" href="https://github.com/JohanAnderssonOstling/bokheim-release/releases/latest/download/Bokheim-Windows-x86_64-Setup.exe">Windows installer</a></li>
+                <li><a href="https://github.com/JohanAnderssonOstling/bokheim-release/releases/latest/download/Bokheim-Windows-x86_64-Standalone.exe">Windows standalone</a></li>
+                <li><a data-os="android" href="https://github.com/JohanAnderssonOstling/bokheim-release/releases/latest/download/Bokheim-Android-arm64.apk">Android</a></li>
+                <li><a id="macos-download" data-os="macos" href="https://github.com/JohanAnderssonOstling/bokheim-release/releases/latest/download/Bokheim-macOS-universal.dmg">macOS</a></li>
+              </ul>
+            </details>
+          </div>
+
+          <a id="kobo-download" class="webapp-link" hidden>Kobo installer</a>
+          <details id="kobo-install" class="download-menu kobo-menu">
+            <summary>Kobo installer</summary>
             <ul class="download-menu-list">
-              <li><a data-os="linux" href="https://github.com/JohanAnderssonOstling/bokheim-release/releases/latest/download/Bokheim-x86_64.AppImage">Linux</a></li>
-              <li><a data-os="windows" href="https://github.com/JohanAnderssonOstling/bokheim-release/releases/latest/download/Bokheim-Windows-x86_64-Setup.exe">Windows installer</a></li>
-              <li><a href="https://github.com/JohanAnderssonOstling/bokheim-release/releases/latest/download/Bokheim-Windows-x86_64-Standalone.exe">Windows standalone</a></li>
-              <li><a data-os="android" href="https://github.com/JohanAnderssonOstling/bokheim-release/releases/latest/download/Bokheim-Android-arm64.apk">Android</a></li>
-              <li><a id="macos-download" data-os="macos" href="https://github.com/JohanAnderssonOstling/bokheim-release/releases/latest/download/Bokheim-macOS-universal.dmg">macOS</a></li>
+              <li><a data-os="linux" href="https://github.com/JohanAnderssonOstling/bokheim-release/releases/latest/download/Bokheim-Kobo-Installer-Linux-x86_64.AppImage">Linux</a></li>
+              <li><a data-os="windows" href="https://github.com/JohanAnderssonOstling/bokheim-release/releases/latest/download/Bokheim-Kobo-Installer-Windows-x86_64.exe">Windows</a></li>
             </ul>
           </details>
+
+          <a class="webapp-link" href="https://app.bokheim.se">Open in browser</a>
         </div>
-
-        <a id="kobo-download" class="webapp-link" hidden>Kobo installer</a>
-        <details id="kobo-install" class="download-menu kobo-menu">
-          <summary>Kobo installer</summary>
-          <ul class="download-menu-list">
-            <li><a data-os="linux" href="https://github.com/JohanAnderssonOstling/bokheim-release/releases/latest/download/Bokheim-Kobo-Installer-Linux-x86_64.AppImage">Linux</a></li>
-            <li><a data-os="windows" href="https://github.com/JohanAnderssonOstling/bokheim-release/releases/latest/download/Bokheim-Kobo-Installer-Windows-x86_64.exe">Windows</a></li>
-          </ul>
-        </details>
-
-        <a class="webapp-link" href="https://app.bokheim.se">Open in browser</a>
       </div>
     </div>
   </header>
