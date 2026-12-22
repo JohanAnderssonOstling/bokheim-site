@@ -135,7 +135,7 @@
   .hero-inner {
     display: grid;
     grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-    grid-template-areas: "copy devices";
+    grid-template-areas: "copy devices" "downloads downloads";
     align-items: center;
     gap: clamp(1.5rem, 3vw, 3rem);
     width: min(100%, 68rem);
@@ -231,13 +231,15 @@
   }
 
   .download-actions {
+    grid-area: downloads;
     display: flex;
     flex-wrap: wrap;
     align-items: flex-start;
-    justify-content: flex-start;
-    gap: 0.65rem;
-    margin-top: clamp(1rem, 3vh, 2rem);
+    justify-content: center;
+    gap: 0.85rem;
   }
+
+  .download-actions > * { flex-shrink: 0; }
 
   .download-actions [hidden] { display: none; }
 
@@ -722,7 +724,7 @@
 
     .hero-inner {
       grid-template-columns: minmax(0, 1fr);
-      grid-template-areas: "devices" "copy";
+      grid-template-areas: "devices" "copy" "downloads";
       gap: 1.5rem;
     }
 
@@ -732,8 +734,6 @@
     }
 
     h1 { margin-inline: auto; }
-
-    .download-actions { justify-content: center; }
   }
 
   @media (max-width: 42rem) {
@@ -814,39 +814,39 @@
       </div>
       <div class="hero-copy">
         <h1>One library for your books on Kobo, Android, Windows, macOS and Linux.</h1>
+      </div>
 
-        <div class="download-actions">
-          <div class="download-split">
-            <a id="primary-download" href="https://github.com/JohanAnderssonOstling/bokheim-release/releases/latest">
-              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14"/>
-              </svg>
-              <span id="download-label">Download Bokheim</span>
-            </a>
+      <div class="download-actions">
+        <div class="download-split">
+          <a id="primary-download" href="https://github.com/JohanAnderssonOstling/bokheim-release/releases/latest">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14"/>
+            </svg>
+            <span id="download-label">Download Bokheim</span>
+          </a>
 
-            <details class="download-menu">
-              <summary aria-label="All download options"></summary>
-              <ul class="download-menu-list">
-                <li><a data-os="linux" href="https://github.com/JohanAnderssonOstling/bokheim-release/releases/latest/download/Bokheim-x86_64.AppImage">Linux</a></li>
-                <li><a data-os="windows" href="https://github.com/JohanAnderssonOstling/bokheim-release/releases/latest/download/Bokheim-Windows-x86_64-Setup.exe">Windows installer</a></li>
-                <li><a href="https://github.com/JohanAnderssonOstling/bokheim-release/releases/latest/download/Bokheim-Windows-x86_64-Standalone.exe">Windows standalone</a></li>
-                <li><a data-os="android" href="https://github.com/JohanAnderssonOstling/bokheim-release/releases/latest/download/Bokheim-Android-arm64.apk">Android</a></li>
-                <li><a id="macos-download" data-os="macos" href="https://github.com/JohanAnderssonOstling/bokheim-release/releases/latest/download/Bokheim-macOS-universal.dmg">macOS</a></li>
-              </ul>
-            </details>
-          </div>
-
-          <a id="kobo-download" class="webapp-link" hidden>Kobo installer</a>
-          <details id="kobo-install" class="download-menu kobo-menu">
-            <summary>Kobo installer</summary>
+          <details class="download-menu">
+            <summary aria-label="All download options"></summary>
             <ul class="download-menu-list">
-              <li><a data-os="linux" href="https://github.com/JohanAnderssonOstling/bokheim-release/releases/latest/download/Bokheim-Kobo-Installer-Linux-x86_64.AppImage">Linux</a></li>
-              <li><a data-os="windows" href="https://github.com/JohanAnderssonOstling/bokheim-release/releases/latest/download/Bokheim-Kobo-Installer-Windows-x86_64.exe">Windows</a></li>
+              <li><a data-os="linux" href="https://github.com/JohanAnderssonOstling/bokheim-release/releases/latest/download/Bokheim-x86_64.AppImage">Linux</a></li>
+              <li><a data-os="windows" href="https://github.com/JohanAnderssonOstling/bokheim-release/releases/latest/download/Bokheim-Windows-x86_64-Setup.exe">Windows installer</a></li>
+              <li><a href="https://github.com/JohanAnderssonOstling/bokheim-release/releases/latest/download/Bokheim-Windows-x86_64-Standalone.exe">Windows standalone</a></li>
+              <li><a data-os="android" href="https://github.com/JohanAnderssonOstling/bokheim-release/releases/latest/download/Bokheim-Android-arm64.apk">Android</a></li>
+              <li><a id="macos-download" data-os="macos" href="https://github.com/JohanAnderssonOstling/bokheim-release/releases/latest/download/Bokheim-macOS-universal.dmg">macOS</a></li>
             </ul>
           </details>
-
-          <a class="webapp-link" href="https://app.bokheim.se">Open in browser</a>
         </div>
+
+        <a id="kobo-download" class="webapp-link" hidden>Kobo installer</a>
+        <details id="kobo-install" class="download-menu kobo-menu">
+          <summary>Kobo installer</summary>
+          <ul class="download-menu-list">
+            <li><a data-os="linux" href="https://github.com/JohanAnderssonOstling/bokheim-release/releases/latest/download/Bokheim-Kobo-Installer-Linux-x86_64.AppImage">Linux</a></li>
+            <li><a data-os="windows" href="https://github.com/JohanAnderssonOstling/bokheim-release/releases/latest/download/Bokheim-Kobo-Installer-Windows-x86_64.exe">Windows</a></li>
+          </ul>
+        </details>
+
+        <a class="webapp-link" href="https://app.bokheim.se">Open in browser</a>
       </div>
     </div>
   </header>
