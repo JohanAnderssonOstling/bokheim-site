@@ -7,6 +7,7 @@
   --warm-grey: #E7E5E3;
   --text: #1F2830;
   --raised: #fff;
+  --feature-surface: #fffcf7;
   --danger: #8B302B;
   --button-text: #fff;
   --device-case: #2E3D31;
@@ -24,6 +25,7 @@
   --warm-grey: #2a2720;
   --text: #efe6d0;
   --raised: #2a2720;
+  --feature-surface: #211e18;
   --danger: #df8a83;
   --button-text: #11100d;
   --device-case: #2a2720;
@@ -42,6 +44,7 @@
     --warm-grey: #2a2720;
     --text: #efe6d0;
     --raised: #2a2720;
+    --feature-surface: #211e18;
     --danger: #df8a83;
     --button-text: #11100d;
     --device-case: #2a2720;
