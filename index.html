@@ -70,18 +70,31 @@
     margin: 0 auto;
   }
 
-  /* The hero and cards use the height their content needs. */
+  /* Hero and feature row together occupy exactly one screen, with the hero
+     absorbing the leftover height so the features sit on the fold. This has to
+     be its own box: if the hero relied on free space in .page, anything added
+     below would consume that space and collapse it. dvh keeps the measure
+     honest on mobile, where browser chrome shrinks the visible area. */
   .viewport {
     display: flex;
+    /* A floor rather than a fixed height: the hero's own type is capped by vh
+       so the pair normally lands inside one screen, but if it ever needs more
+       (browser zoom, large system text) the row grows past the fold instead of
+       having its text clipped. */
+    min-height: 100vh;
+    min-height: 100dvh;
     flex-direction: column;
   }
 
+  /* Fill the space above the features, while allowing the screenshots and text
+     to increase the page height on small screens and short windows. */
   .hero {
     position: relative;
     display: flex;
+    flex: 1 0 auto;
     align-items: center;
     justify-content: center;
-    padding: 4.25rem 1.5rem 2rem;
+    padding: clamp(4.5rem, 8vh, 6rem) 1.5rem;
     text-align: left;
   }
 
@@ -341,11 +354,11 @@
   }
   .kobo-menu summary:hover { background: var(--greige); }
 
-  /* Keep the cards close to the hero and the first screenshot section. */
+  /* Cards keep their natural height; the hero fills the space above them. */
   .features {
     display: grid;
     width: min(100% - 3rem, 68rem);
-    margin: 0 auto 1rem;
+    margin: 0 auto 2.5rem;
     flex: 0 0 auto;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.5rem;
@@ -353,7 +366,7 @@
 
   .feature {
     min-width: 0;
-    padding: 1.25rem 1.5rem;
+    padding: 1.75rem 1.5rem;
     border-radius: 0.5rem;
     background: var(--feature-surface);
     box-shadow: 0 0.2rem 0.6rem var(--device-shadow), 0 0.8rem 1.8rem var(--device-shadow);
@@ -565,7 +578,7 @@
   .shots {
     width: min(100% - 3rem, 68rem);
     margin: 0 auto;
-    padding: 2rem 0 4rem;
+    padding: 4rem 0;
   }
 
   .showcase-row {
@@ -755,7 +768,7 @@
   @media (max-width: 42rem) {
     .page { width: calc(100% - 1rem); }
 
-    .hero { padding: 4rem 1rem 2rem; }
+    .hero { padding: 4rem 1rem; }
 
     .download-actions {
       align-items: stretch;
@@ -765,6 +778,10 @@
     .download-split, .webapp-link { width: 100%; }
 
     #primary-download { flex: 1; }
+
+    /* Stacked, the three features need more room than a phone screen has left
+       over, so the first screen stops being a fixed box here. */
+    .viewport { height: auto; }
 
     .features {
       width: calc(100% - 2rem);
