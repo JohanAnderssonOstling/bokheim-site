@@ -101,8 +101,10 @@
   .hero-toolbar {
     position: absolute;
     top: 0.75rem;
-    right: 0.75rem;
-    left: 0.75rem;
+    right: 0;
+    left: 0;
+    width: min(100% - 3rem, 68rem);
+    margin-inline: auto;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -786,6 +788,8 @@
     .page { width: calc(100% - 1rem); }
 
     .hero { padding: 4rem 1rem; }
+
+    .hero-toolbar { width: calc(100% - 2rem); }
 
     .download-actions {
       align-items: stretch;
