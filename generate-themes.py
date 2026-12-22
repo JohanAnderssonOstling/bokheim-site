@@ -10,6 +10,7 @@ from responsive_images import attributes, candidates, responsive_page, set_attri
 ROOT = Path(__file__).resolve().parent
 PAGES = (
     Path("index.html"),
+    Path("kobo/index.html"),
     Path("privacy/index.html"),
     Path("terms/index.html"),
     Path("delete-account/index.html"),
