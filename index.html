@@ -372,11 +372,17 @@
     box-shadow: 0 0.2rem 0.6rem var(--device-shadow), 0 0.8rem 1.8rem var(--device-shadow);
   }
 
+  .feature-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
   .feature-icon {
     display: block;
     width: 2.25rem;
     height: 2.25rem;
-    margin-bottom: 0.9rem;
+    flex: 0 0 auto;
     color: var(--ink);
     fill: none;
     stroke: currentColor;
@@ -400,40 +406,23 @@
 
   .format-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 2.5rem));
+    grid-template-columns: repeat(3, minmax(0, 3rem));
     gap: 0.4rem clamp(0.4rem, 1vw, 1rem);
     margin: 0.75rem 0 0;
     padding: 0;
     list-style: none;
   }
 
-  .format-icon {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 48 / 56;
+  .format-grid li {
+    display: grid;
+    aspect-ratio: 1;
+    place-items: center;
+    background: var(--greige);
     color: var(--ink);
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.5;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
-  .format-icon text {
-    fill: currentColor;
-    stroke: none;
     font-family: system-ui, sans-serif;
-    font-size: 12px;
+    font-size: 0.75rem;
     font-weight: 600;
-    text-anchor: middle;
-  }
-
-  .format-definitions {
-    position: absolute;
-    width: 0;
-    height: 0;
-    overflow: hidden;
+    line-height: 1;
   }
 
   /* The device rows sit in the same measure as the screenshots below them, and
@@ -903,50 +892,48 @@
 
   <section class="features" aria-label="Features">
     <article class="feature">
-      <svg class="feature-icon" aria-hidden="true" viewBox="0 0 40 40">
-        <path d="M10 26a7 7 0 0 1-1-14 10 10 0 0 1 19-1 7 7 0 0 1 3 14"/>
-        <path d="M15 22a7 7 0 0 1 11 1l2 3M28 20v6h-6M25 30a7 7 0 0 1-11-1l-2-3M12 32v-6h6"/>
-      </svg>
-      <h2>Offline first sync</h2>
+      <div class="feature-heading">
+        <svg class="feature-icon" aria-hidden="true" viewBox="0 0 40 40">
+          <path d="M10 26a7 7 0 0 1-1-14 10 10 0 0 1 19-1 7 7 0 0 1 3 14"/>
+          <path d="M15 22a7 7 0 0 1 11 1l2 3M28 20v6h-6M25 30a7 7 0 0 1-11-1l-2-3M12 32v-6h6"/>
+        </svg>
+        <h2>Offline first sync</h2>
+      </div>
       <p>Library data is always available offline and syncs when online</p>
     </article>
     <article class="feature">
-      <svg class="feature-icon" aria-hidden="true" viewBox="0 0 40 40">
-        <rect x="4" y="7" width="25" height="18" rx="1.5"/>
-        <path d="M2 29h20M16 25v4"/>
-        <rect x="25" y="16" width="11" height="18" rx="2"/>
-        <path d="M29 30h3"/>
-      </svg>
-      <h2>Cross device reading</h2>
+      <div class="feature-heading">
+        <svg class="feature-icon" aria-hidden="true" viewBox="0 0 40 40">
+          <rect x="4" y="7" width="25" height="18" rx="1.5"/>
+          <path d="M2 29h20M16 25v4"/>
+          <rect x="25" y="16" width="11" height="18" rx="2"/>
+          <path d="M29 30h3"/>
+        </svg>
+        <h2>Cross device reading</h2>
+      </div>
       <p>Pick up exactly where you left off when you switch between your computer, phone or Kobo</p>
     </article>
     <article class="feature">
-      <svg class="feature-icon" aria-hidden="true" viewBox="0 0 40 40">
-        <rect x="5" y="8" width="8" height="25" rx="1"/>
-        <path d="M5 13h8M5 28h8"/>
-        <rect x="15" y="8" width="8" height="25" rx="1"/>
-        <path d="M15 13h8M15 28h8M26 10l7-1 4 24-7 1Z"/>
-        <path d="M27 15l7-1M30 29l6-1"/>
-      </svg>
-      <h2>All your books</h2>
-      <svg class="format-definitions" aria-hidden="true">
-        <defs>
-          <symbol id="format-file" viewBox="0 0 48 56">
-            <path d="M10 3H29L39 13V51H10Z"/>
-            <path d="M29 3V13H39"/>
-          </symbol>
-        </defs>
-      </svg>
+      <div class="feature-heading">
+        <svg class="feature-icon" aria-hidden="true" viewBox="0 0 40 40">
+          <rect x="5" y="8" width="8" height="25" rx="1"/>
+          <path d="M5 13h8M5 28h8"/>
+          <rect x="15" y="8" width="8" height="25" rx="1"/>
+          <path d="M15 13h8M15 28h8M26 10l7-1 4 24-7 1Z"/>
+          <path d="M27 15l7-1M30 29l6-1"/>
+        </svg>
+        <h2>All your books</h2>
+      </div>
       <ul class="format-grid" aria-label="Supported file formats">
-        <li><svg class="format-icon" role="img" aria-label="EPUB" viewBox="0 0 48 56"><use href="#format-file"/><text x="24" y="39" aria-hidden="true">EPUB</text></svg></li>
-        <li><svg class="format-icon" role="img" aria-label="PDF" viewBox="0 0 48 56"><use href="#format-file"/><text x="24" y="39" aria-hidden="true">PDF</text></svg></li>
-        <li><svg class="format-icon" role="img" aria-label="MOBI" viewBox="0 0 48 56"><use href="#format-file"/><text x="24" y="39" aria-hidden="true">MOBI</text></svg></li>
-        <li><svg class="format-icon" role="img" aria-label="AZW" viewBox="0 0 48 56"><use href="#format-file"/><text x="24" y="39" aria-hidden="true">AZW</text></svg></li>
-        <li><svg class="format-icon" role="img" aria-label="AZW3" viewBox="0 0 48 56"><use href="#format-file"/><text x="24" y="39" aria-hidden="true">AZW3</text></svg></li>
-        <li><svg class="format-icon" role="img" aria-label="FB2" viewBox="0 0 48 56"><use href="#format-file"/><text x="24" y="39" aria-hidden="true">FB2</text></svg></li>
-        <li><svg class="format-icon" role="img" aria-label="CBZ" viewBox="0 0 48 56"><use href="#format-file"/><text x="24" y="39" aria-hidden="true">CBZ</text></svg></li>
-        <li><svg class="format-icon" role="img" aria-label="M4B" viewBox="0 0 48 56"><use href="#format-file"/><text x="24" y="39" aria-hidden="true">M4B</text></svg></li>
-        <li><svg class="format-icon" role="img" aria-label="MP3" viewBox="0 0 48 56"><use href="#format-file"/><text x="24" y="39" aria-hidden="true">MP3</text></svg></li>
+        <li>EPUB</li>
+        <li>PDF</li>
+        <li>MOBI</li>
+        <li>AZW</li>
+        <li>AZW3</li>
+        <li>FB2</li>
+        <li>CBZ</li>
+        <li>M4B</li>
+        <li>MP3</li>
       </ul>
     </article>
   </section>
