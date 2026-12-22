@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-GB" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script src="/theme.min.js?v=2" defer></script>
+  <link rel="stylesheet" href="/theme.css?v=2">
+  <link rel="stylesheet" href="/fonts/headings.css">
+  <link rel="icon" href="/icon/bokheim.svg" type="image/svg+xml">
+  <title>Add Books from OPDS Catalogs &amp; Websites | Bokheim</title>
+  <meta name="description" content="Learn how to add books from an OPDS catalog or a website with Bokheim’s built-in browser. Short steps for finding and downloading books into your library.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://bokheim.se/add-books/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Add Books from OPDS Catalogs &amp; Websites | Bokheim">
+  <meta property="og:description" content="How to add books from OPDS catalogs and websites to your Bokheim library.">
+  <meta property="og:url" content="https://bokheim.se/add-books/">
+  <meta property="og:image" content="https://bokheim.se/icon/bokheim-512.png">
+  <meta name="twitter:card" content="summary">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--cream); color: var(--text); font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif; line-height: 1.6; }
+    .page { width: min(100% - 3rem, 58rem); margin: auto; }
+    .site-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: 1.5rem 0; }
+    a { color: var(--ink); text-underline-offset: 0.18em; }
+    .brand { display: inline-flex; align-items: center; gap: 0.65rem; font-size: 1.3rem; text-decoration: none; }
+    .brand img { width: 2rem; height: 2rem; }
+    .theme-control { margin: 0; }
+    main { max-width: 42rem; margin: auto; padding: 2rem 0 4rem; }
+    h1, h2 { color: var(--ink); line-height: 1.2; font-weight: 400; }
+    h1 { font-size: clamp(2.2rem, 6vw, 3rem); margin: 0; }
+    h2 { font-size: 1.8rem; margin: 0 0 1.5rem; }
+    section { margin-top: 3rem; scroll-margin-top: 2rem; }
+    ol { margin: 0; padding-left: 1.25rem; }
+    li + li { margin-top: 1rem; }
+    :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+    @media (max-width: 42rem) { .page { width: calc(100% - 2rem); } main { padding-top: 1rem; } }
+  </style>
+</head>
+<body>
+<div class="page">
+  <header class="site-header">
+    <a class="brand" href="/"><picture class="theme-image"><source data-theme-source="dark" media="(prefers-color-scheme: dark)" srcset="/screenshots/dark/bokheim.svg?v=2"><img src="/icon/bokheim.svg" width="32" height="32" alt=""></picture>Bokheim</a>
+    <nav class="theme-control" aria-label="Color theme">
+      <a href="/light/add-books/" aria-current="page">Light</a>
+      <a href="/dark/add-books/">Dark</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Add books from catalogs and websites</h1>
+
+    <section id="opds" aria-labelledby="opds-heading">
+      <h2 id="opds-heading">Add books from an OPDS catalog</h2>
+      <ol>
+        <li>Select the library you want to add books to, then open <strong>Catalog</strong>.</li>
+        <li>Select <strong>Catalogs → Add OPDS catalog…</strong>.</li>
+        <li>Paste the catalog’s <strong>OPDS feed address</strong> and select <strong>Add catalog</strong>. Get this address from your catalog provider, such as Kavita, calibre, Komga or Booklore.</li>
+        <li>Browse the catalog, choose a book, and select <strong>Add to library</strong>.</li>
+      </ol>
+    </section>
+
+    <section id="browser" aria-labelledby="browser-heading">
+      <h2 id="browser-heading">Add books from a website</h2>
+      <ol>
+        <li>Select the library you want to add books to, then open <strong>Catalog</strong>.</li>
+        <li>Select the <strong>globe button</strong>, labelled <strong>Open browser</strong>, to open Bokheim’s built-in browser.</li>
+        <li>Enter the website address, find a book, and select its download link.</li>
+        <li>Bokheim downloads and imports the book into your selected library. When it finishes, close the browser and open the book from your library.</li>
+      </ol>
+    </section>
+  </main>
+</div>
+</body>
+</html>

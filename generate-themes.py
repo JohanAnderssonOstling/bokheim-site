@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parent
 PAGES = (
     Path("index.html"),
     Path("kobo/index.html"),
+    Path("add-books/index.html"),
     Path("privacy/index.html"),
     Path("terms/index.html"),
     Path("delete-account/index.html"),
