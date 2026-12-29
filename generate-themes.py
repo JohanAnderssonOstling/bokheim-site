@@ -12,6 +12,7 @@ PAGES = (
     Path("index.html"),
     Path("kobo/index.html"),
     Path("add-books/index.html"),
+    Path("tts-models/index.html"),
     Path("privacy/index.html"),
     Path("terms/index.html"),
     Path("delete-account/index.html"),
