@@ -34,6 +34,13 @@
     li + li { margin-top: 1rem; }
     :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
     @media (max-width: 42rem) { .page { width: calc(100% - 2rem); } main { padding-top: 1rem; } }
+    summary { width: fit-content; color: var(--ink); cursor: pointer; }
+    .voice-samples { width: 100%; margin-top: 1rem; border-collapse: collapse; table-layout: fixed; }
+    .voice-samples th, .voice-samples td { padding: 0.65rem 0.5rem; border-bottom: 1px solid var(--greige); text-align: left; vertical-align: middle; }
+    .voice-samples th:first-child { width: 36%; overflow-wrap: anywhere; }
+    .voice-language { display: block; font-size: 0.9rem; font-weight: normal; }
+    .voice-samples audio { display: block; width: 100%; height: 2.5rem; }
+    .voice-credits { padding-left: 1.25rem; font-size: 0.9rem; }
   </style>
 </head>
 <body>
@@ -50,10 +57,180 @@
 
     <section aria-labelledby="device">
       <h2 id="device">Device</h2>
+      <p>Bokheim can find text-to-speech models from the system and use them to read text aloud.</p>
     </section>
 
     <section aria-labelledby="bokheim">
       <h2 id="bokheim">Bokheim</h2>
+      <p>For more consistent listening across devices, Bokheim lets you download and use a curated set of open-source text-to-speech models.</p>
+      <details>
+        <summary>Listen to Bokheim voices</summary>
+        <table class="voice-samples">
+          <thead>
+            <tr><th scope="col">Voice and language</th><th scope="col">Sample</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Alba<span class="voice-language">English (United Kingdom)</span></th>
+              <td>
+                <audio controls preload="none" src="/tts-models/audio/alba.mp3" aria-label="Alba, English (United Kingdom)"></audio>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Alma<span class="voice-language">Swedish</span></th>
+              <td>
+                <audio controls preload="none" src="/tts-models/audio/alma.mp3" aria-label="Alma, Swedish"></audio>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Thorsten<span class="voice-language">German</span></th>
+              <td>
+                <audio controls preload="none" src="/tts-models/audio/thorsten.mp3" aria-label="Thorsten, German"></audio>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Cori<span class="voice-language">English (United Kingdom)</span></th>
+              <td>
+                <audio controls preload="none" src="/tts-models/audio/cori.mp3" aria-label="Cori, English (United Kingdom)"></audio>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Heart<span class="voice-language">English (United States)</span></th>
+              <td>
+                <audio controls preload="none" src="/tts-models/audio/af_heart.mp3" aria-label="Heart, English (United States)"></audio>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Bella<span class="voice-language">English (United States)</span></th>
+              <td>
+                <audio controls preload="none" src="/tts-models/audio/af_bella.mp3" aria-label="Bella, English (United States)"></audio>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Fenrir<span class="voice-language">English (United States)</span></th>
+              <td>
+                <audio controls preload="none" src="/tts-models/audio/am_fenrir.mp3" aria-label="Fenrir, English (United States)"></audio>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Michael<span class="voice-language">English (United States)</span></th>
+              <td>
+                <audio controls preload="none" src="/tts-models/audio/am_michael.mp3" aria-label="Michael, English (United States)"></audio>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Emma<span class="voice-language">English (United Kingdom)</span></th>
+              <td>
+                <audio controls preload="none" src="/tts-models/audio/bf_emma.mp3" aria-label="Emma, English (United Kingdom)"></audio>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Fable<span class="voice-language">English (United Kingdom)</span></th>
+              <td>
+                <audio controls preload="none" src="/tts-models/audio/bm_fable.mp3" aria-label="Fable, English (United Kingdom)"></audio>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">George<span class="voice-language">English (United Kingdom)</span></th>
+              <td>
+                <audio controls preload="none" src="/tts-models/audio/george.mp3" aria-label="George, English (United Kingdom)"></audio>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Isabella<span class="voice-language">English (United Kingdom)</span></th>
+              <td>
+                <audio controls preload="none" src="/tts-models/audio/bf_isabella.mp3" aria-label="Isabella, English (United Kingdom)"></audio>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Dora<span class="voice-language">Spanish</span></th>
+              <td>
+                <audio controls preload="none" src="/tts-models/audio/ef_dora.mp3" aria-label="Dora, Spanish"></audio>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Alex<span class="voice-language">Spanish</span></th>
+              <td>
+                <audio controls preload="none" src="/tts-models/audio/em_alex.mp3" aria-label="Alex, Spanish"></audio>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Siwis<span class="voice-language">French</span></th>
+              <td>
+                <audio controls preload="none" src="/tts-models/audio/ff_siwis.mp3" aria-label="Siwis, French"></audio>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Alpha<span class="voice-language">Hindi</span></th>
+              <td>
+                <audio controls preload="none" src="/tts-models/audio/hf_alpha.mp3" aria-label="Alpha, Hindi"></audio>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Beta<span class="voice-language">Hindi</span></th>
+              <td>
+                <audio controls preload="none" src="/tts-models/audio/hf_beta.mp3" aria-label="Beta, Hindi"></audio>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Omega<span class="voice-language">Hindi</span></th>
+              <td>
+                <audio controls preload="none" src="/tts-models/audio/hm_omega.mp3" aria-label="Omega, Hindi"></audio>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Psi<span class="voice-language">Hindi</span></th>
+              <td>
+                <audio controls preload="none" src="/tts-models/audio/hm_psi.mp3" aria-label="Psi, Hindi"></audio>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Sara<span class="voice-language">Italian</span></th>
+              <td>
+                <audio controls preload="none" src="/tts-models/audio/if_sara.mp3" aria-label="Sara, Italian"></audio>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Nicola<span class="voice-language">Italian</span></th>
+              <td>
+                <audio controls preload="none" src="/tts-models/audio/im_nicola.mp3" aria-label="Nicola, Italian"></audio>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Dora<span class="voice-language">Portuguese (Brazil)</span></th>
+              <td>
+                <audio controls preload="none" src="/tts-models/audio/pf_dora.mp3" aria-label="Dora, Portuguese (Brazil)"></audio>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Alex<span class="voice-language">Portuguese (Brazil)</span></th>
+              <td>
+                <audio controls preload="none" src="/tts-models/audio/pm_alex.mp3" aria-label="Alex, Portuguese (Brazil)"></audio>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Xiaobei<span class="voice-language">Mandarin Chinese</span></th>
+              <td>
+                <audio controls preload="none" src="/tts-models/audio/zf_xiaobei.mp3" aria-label="Xiaobei, Mandarin Chinese"></audio>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Yunjian<span class="voice-language">Mandarin Chinese</span></th>
+              <td>
+                <audio controls preload="none" src="/tts-models/audio/zm_yunjian.mp3" aria-label="Yunjian, Mandarin Chinese"></audio>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Voice model credits</h3>
+        <ul class="voice-credits">
+          <li><a href="https://datashare.ed.ac.uk/handle/10283/3270">University of Edinburgh Alba corpus; Piper project; Sherpa-ONNX conversion.</a> <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+          <li><a href="https://huggingface.co/yeagersthlm/piper-voice-sv-alma">Alma by yeagersthlm. Training data: NST Swedish TTS Dataset, Språkbanken, National Library of Norway.</a> <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+          <li><a href="https://github.com/thorstenMueller/Thorsten-Voice">Thorsten Voice by Thorsten Müller; Piper model, fine-tuned from the CC0 rdh base model.</a> <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0-1.0</a></li>
+          <li><a href="https://brycebeattie.com/files/tts/">Cori Samuel; model trained from scratch by Bryce Beattie using LibriVox recordings.</a> <a href="https://brycebeattie.com/files/tts/">Public domain</a></li>
+          <li><a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro by hexgrad; Sherpa-ONNX conversion.</a> <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a></li>
+        </ul>
+      </details>
     </section>
 
     <section aria-labelledby="remote-models">
